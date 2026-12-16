@@ -453,6 +453,7 @@
     var tools = [];
     if (gt) tools.push({ act: "open-grammar", label: "قواعد اللغة", sub: gt + " موضوع", icon: "book" });
     if (t.id !== "kids") tools.push({ act: "open-placement", label: "اختبار تحديد المستوى", sub: "٢٤ سؤال", icon: "chart" });
+    tools.push({ act: "open-exam", label: "امتحان المستوى", sub: (t.levels || []).length + " مستوى", icon: "chart" });
 
     var chips = Object.keys(window.TRACKS).map(function (id) {
       var tt = window.TRACKS[id];
@@ -977,6 +978,7 @@
     }).join("");
     app.innerHTML = '<div class="wrap run-wrap">' + runnerHead(Q.title, Q.sub + " · " + (Q.idx + 1) + " من " + Q.items.length, Q.back) +
       '<main class="main"><section class="card">' +
+      (it.say ? '<button class="dlg-play big-play" data-act="say" data-text="' + esc(it.say) + '" aria-label="اسمع">' + ic('speaker') + '</button>' : '') +
       '<h3 class="q" dir="auto">' + esc(it.q) + '</h3>' +
       '<div class="opts">' + opts + '</div>' +
       (answered ? '<div class="feedback ' + (Q.chosen === it.a ? "ok" : "no") + '">' +
@@ -1124,6 +1126,96 @@
     }
     return out;
   }
+  /* ---------------- exam-style level tests ---------------- */
+  function exams() { var g = prog(); if (!g.exams) g.exams = {}; return g.exams; }
+  function mix(a, n) {
+    a = a.slice();
+    var x = n || 7;
+    for (var i = a.length - 1; i > 0; i--) {
+      x = (x * 1103515245 + 12345) % 2147483648;
+      var j = Math.abs(x) % (i + 1), tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+  function examItems(lv) {
+    var words = [], quizzes = [];
+    (lv.lessons || []).forEach(function (ls) {
+      (ls.words || []).forEach(function (w) { if (w.w && w.ar) words.push(w); });
+      (ls.quiz || []).forEach(function (q) { quizzes.push(q); });
+    });
+    var seed = (lv.id || "x").length * 17;
+    var items = [];
+    // vocabulary: Arabic meaning -> English word
+    var pool = mix(words, seed);
+    pool.slice(0, 5).forEach(function (w, i) {
+      var others = mix(pool.filter(function (x) { return x.w !== w.w; }), seed + i);
+      var opts = mix([w.w].concat(others.slice(0, 3).map(function (x) { return x.w; })), seed + i * 3);
+      items.push({ q: "إيه الكلمة الإنجليزية لـ: " + w.ar, o: opts, a: opts.indexOf(w.w) });
+    });
+    // listening: hear the word, choose the Arabic meaning
+    var listen = mix(pool.filter(function (w) { return AUDIO[w.w]; }), seed + 5);
+    listen.slice(0, 3).forEach(function (w, i) {
+      var others = mix(pool.filter(function (x) { return x.ar !== w.ar; }), seed + i + 2);
+      var opts = mix([w.ar].concat(others.slice(0, 3).map(function (x) { return x.ar; })), seed + i + 4);
+      items.push({ q: "اسمع الكلمة واختار معناها.", say: w.w, o: opts, a: opts.indexOf(w.ar) });
+    });
+    // grammar and usage from the level's own questions
+    mix(quizzes, seed + 9).slice(0, 6).forEach(function (q) {
+      items.push({ q: q.q, o: q.o.slice(), a: q.a, why: q.why });
+    });
+    return mix(items, seed + 11).slice(0, 12);
+  }
+  function screenExam() {
+    var t = track(), ex = exams();
+    if (!t) { ui.screen = "home"; render(); return; }
+    var rows = t.levels.map(function (lv) {
+      var r = ex[lv.id];
+      return '<button class="lesson" data-act="start-exam" data-id="' + lv.id + '">' +
+        '<span class="mark">' + ic('chart') + '</span>' +
+        '<span class="ltxt"><b>' + esc(lv.title) + '</b><small>١٢ سؤال · كلمات واستماع وقواعد · النجاح ٦٠٪</small></span>' +
+        (r ? '<span class="score' + (r.best >= 60 ? " good" : r.best >= 40 ? " mid" : " low") + '">' + r.best + '%</span>' : '') +
+        '</button>';
+    }).join("");
+    app.innerHTML = '<div class="wrap run-wrap">' + runnerHead("امتحان المستوى", esc(t.short || t.name), "exit-quiz") +
+      '<main class="main"><section class="level"><div class="lvl-head"><h3>اختار المستوى</h3>' +
+      '<p>امتحان قصير من محتوى المستوى نفسه: كلمات، استماع، وقواعد. النتيجة بتتحفظ في تقدمك.</p></div>' +
+      rows + '</section></main></div>';
+    window.scrollTo(0, 0);
+  }
+  function startExam(levelId) {
+    var t = track();
+    var lv = (t.levels || []).filter(function (x) { return x.id === levelId; })[0];
+    if (!lv) { ui.screen = "exam"; render(); return; }
+    var items = examItems(lv);
+    if (!items.length) { toast("المستوى ده لسه مفيهوش أسئلة كفاية."); return; }
+    startQuiz({
+      kind: "exam", title: lv.title, sub: "امتحان", items: items, back: "open-exam",
+      onDone: function (pct, correct, total) {
+        var prev = exams()[lv.id] || { best: 0, tries: 0 };
+        var passed = pct >= 60;
+        exams()[lv.id] = { best: Math.max(prev.best || 0, pct), last: pct, tries: (prev.tries || 0) + 1, passed: passed || prev.passed, at: dayKey() };
+        save();
+        var review = lv.lessons.map(function (ls) {
+          return '<li><b>' + esc(ls.title) + '</b><small>' + esc(ls.goal || "") + '</small>' +
+            '<button class="btn ghost wide" data-act="start-lesson" data-id="' + ls.id + '">افتح الدرس</button></li>';
+        }).join("");
+        return {
+          html: runnerHead("نتيجة الامتحان", lv.title, "open-exam") +
+            '<main class="main"><section class="card done-card">' +
+            '<div class="big-score">' + pct + '%</div>' +
+            '<p class="done-msg">' + (passed ? "ناجح — عدّيت المستوى ده." : "لسه محتاج مراجعة، جرّب تاني بعد ما تراجع.") +
+            ' (' + correct + ' من ' + total + ')</p>' +
+            '<p class="note">أفضل نتيجة: ' + exams()[lv.id].best + '%</p>' +
+            '<button class="btn primary wide" data-act="start-exam" data-id="' + lv.id + '">جرّب تاني</button>' +
+            '<button class="btn ghost wide" data-act="open-exam">امتحان مستوى تاني</button>' +
+            '</section>' +
+            '<section class="level"><div class="lvl-head"><h3>راجع قبل الامتحان الجاي</h3></div><ul class="review-list">' + review + '</ul></section>' +
+            '</main>'
+        };
+      }
+    });
+  }
+
   function screenProgress() {
     var p = activeProfile(), t = track(), st = stats(), g = prog();
     var days = lastDays(14);
@@ -1332,6 +1424,7 @@
       case "grammar": screenGrammar(); break;
       case "topic": screenTopic(ui.topicId); break;
       case "placement": screenPlacementIntro(); break;
+      case "exam": screenExam(); break;
       default: ui.screen = "home"; screenHome();
     }
   }
@@ -1350,6 +1443,8 @@
     }
     if (act === "open-grammar") { ui.screen = "grammar"; render(); return; }
     if (act === "open-placement") { ui.screen = "placement"; render(); return; }
+    if (act === "open-exam") { ui.screen = "exam"; render(); return; }
+    if (act === "start-exam") { startExam(b.getAttribute("data-id")); return; }
     if (act === "start-placement") { startPlacement(); return; }
     if (act === "open-topic") { ui.topicId = b.getAttribute("data-id"); ui.screen = "topic"; render(); return; }
     if (act === "start-drills") { startDrills(b.getAttribute("data-id")); return; }
