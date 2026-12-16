@@ -271,9 +271,55 @@
     }
     return en[0];
   }
+  /* ---------------- audio files (shipped with the app) ---------------- */
+  var AUDIO = {};
+  var audioEl = null;
+  function loadAudioIndex() {
+    fetch("assets/audio/index.json", { cache: "force-cache" }).then(function (r) { return r.json(); }).then(function (m) {
+      AUDIO = m || {};
+    }).catch(function () { AUDIO = {}; });
+  }
+  function playFile(url, slow) {
+    if (!audioEl) audioEl = new Audio();
+    try {
+      audioEl.pause();
+      audioEl.onended = null;
+      audioEl.src = url;
+      audioEl.playbackRate = slow ? 0.75 : 1;
+      var p = audioEl.play();
+      if (p && p.catch) p.catch(function () { toast("مش قادر أشغل الصوت، دوس تاني."); });
+    } catch (e) { toast("مش قادر أشغل الصوت، دوس تاني."); }
+  }
+  function prefetch(texts) {
+    texts.forEach(function (t) {
+      var u = AUDIO[t];
+      if (u) fetch(u, { cache: "force-cache" }).catch(function () {});
+    });
+  }
+  function playLines(lines) {
+    var i = 0;
+    if (!audioEl) audioEl = new Audio();
+    function next() {
+      if (i >= lines.length) return;
+      var ln = lines[i++];
+      var url = AUDIO[ln.text];
+      if (!url) { next(); return; }
+      audioEl.pause();
+      audioEl.src = url;
+      audioEl.playbackRate = 1;
+      audioEl.onended = next;
+      var p = audioEl.play();
+      if (p && p.catch) p.catch(function () { next(); });
+    }
+    next();
+  }
+
   var lastSpoke = 0;
   function speak(text, slow) {
-    if (!window.speechSynthesis) { toast("الجهاز ده مش بيدعم الصوت."); return; }
+    var u = AUDIO[text];
+    if (u) { playFile(u, slow); return; }
+    if (!window.speechSynthesis) { toast("مفيش صوت متاح للكلمة دي على الجهاز."); return; }
+    if (!hasEnglishVoice()) { toast("مفيش صوت إنجليزي على الجهاز، والصوت مش متحمّل للكلمة دي."); return; }
     try {
       window.speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(text);
@@ -471,6 +517,13 @@
     if (ls.read) S.steps.push("read");
     if (ls.speak) S.steps.push("speak");
     S.steps.push("quiz");
+    var texts = [];
+    ls.words.forEach(function (w) { texts.push(w.w); texts.push(w.ex); });
+    if (ls.dialogue) ls.dialogue.lines.forEach(function (l) { texts.push(l.text); });
+    if (ls.read) texts.push(ls.read.text);
+    (ls.speak || []).forEach(function (x) { texts.push(x.text); });
+    if (found.level && found.level.guide) (found.level.guide.phrases || []).forEach(function (p) { texts.push(p.en); });
+    prefetch(texts);
     ui.S = S; ui.screen = "lesson";
     render();
   }
@@ -548,31 +601,8 @@
   }
 
   /* --- step: dialogue (two-speaker listening) --- */
-  function speakLine(text, alt) {
-    if (!window.speechSynthesis) { toast("الجهاز ده مش بيدعم الصوت."); return; }
-    window.speechSynthesis.cancel();
-    var v = pickVoice();
-    var u = new SpeechSynthesisUtterance(text);
-    u.lang = "en-US";
-    if (v) u.voice = v;
-    u.rate = (prog() && prog().settings.rate) || 0.85;
-    u.pitch = alt ? 0.88 : 1.16;
-    window.speechSynthesis.speak(u);
-  }
-  function speakDialogue(lines) {
-    if (!window.speechSynthesis) { toast("الجهاز ده مش بيدعم الصوت."); return; }
-    window.speechSynthesis.cancel();
-    var v = pickVoice();
-    var base = (prog() && prog().settings.rate) || 0.85;
-    lines.forEach(function (ln, i) {
-      var u = new SpeechSynthesisUtterance(ln.text);
-      u.lang = "en-US";
-      if (v) u.voice = v;
-      u.rate = base;
-      u.pitch = i % 2 ? 0.88 : 1.16;
-      window.speechSynthesis.speak(u);
-    });
-  }
+  function speakLine(text, alt) { speak(text, false); }
+  function speakDialogue(lines) { playLines(lines); }
   function stepDialogue(S) {
     var d = S.lesson.dialogue;
     var lines = d.lines.map(function (ln, i) {
@@ -943,6 +973,7 @@
       (phrases ? '<section class="card"><h3 class="q">عبارات الوحدة</h3>' + phrases + '</section>' : '') +
       '<button class="btn primary wide" data-act="go" data-screen="home">رجوع للمسار</button>' +
       '</main></div>';
+    prefetch((g.phrases || []).map(function (p) { return p.en; }));
     window.scrollTo(0, 0);
   }
 
@@ -968,8 +999,8 @@
       '<h2 class="sec">الصوت</h2>' +
       '<section class="card">' +
         '<div class="set-row"><span>سرعة النطق</span><input type="range" id="rate" min="0.5" max="1.1" step="0.05" value="' + (prog().settings.rate || 0.85) + '"></div>' +
-        '<button class="btn say" data-act="say" data-text="This is how the words will sound.">' + ic('speaker') + ' جرّب الصوت</button>' +
-        (hasEnglishVoice() ? '' : '<p class="small err">الجهاز ده مش لاقي صوت إنجليزي. الكلمات هتظهر مكتوبة، وتقدر تسمع من إعدادات الصوت في الجهاز.</p>') +
+        '<button class="btn say" data-act="say" data-text="Nice to meet you.">' + ic('speaker') + ' جرّب الصوت</button>' +
+        '<p class="small muted">الصوت كله جوه التطبيق (مش محتاج صوت على الموبايل)، وبينزل مع الدرس أول مرة وتقدر تسمعه من غير نت بعد كده.</p>' +
       '</section>' +
       '<h2 class="sec">التطبيق</h2>' +
       '<section class="card">' +
@@ -1234,5 +1265,6 @@
   }
 
   /* ---------------- boot ---------------- */
+  loadAudioIndex();
   render();
 })();
