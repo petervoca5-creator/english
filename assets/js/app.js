@@ -898,6 +898,8 @@
         (installPrompt ? '<button class="btn primary wide" data-act="install">ثبّت التطبيق على الشاشة</button>' :
           '<p class="small muted">لو التطبيق مش متثبت: من Chrome اختار القائمة (⋮) ← «إضافة إلى الشاشة الرئيسية». على الآيفون: مشاركة ← «إضافة إلى الشاشة الرئيسية».</p>') +
         '<p class="small muted">شغال بدون نت بعد أول فتح. التقدم محفوظ على الجهاز نفسه.</p>' +
+        '<a class="btn ghost wide" href="apk/voca-english-1.0.apk" download>نزّل تطبيق الأندرويد (APK · 1.0)</a>' +
+        '<p class="small muted">لو بتحمّل الـ APK أول مرة، الأندرويد هيسأل تسمح بالتثبيت من المصدر ده، وبعدها Play Protect ممكن تقول «تثبيت على أي حال» — ده طبيعي لتطبيق مش من المتجر.</p>' +
       '</section>' +
       '<h2 class="sec">النسخ الاحتياطي</h2>' +
       '<section class="card">' +
@@ -912,7 +914,7 @@
         '<button class="btn ghost wide danger" data-act="reset-progress">صفّر تقدم ' + esc(p.name) + '</button>' +
         (DB.profiles.length > 1 ? '<button class="btn ghost wide danger" data-act="delete-profile">امسح المتعلم ده</button>' : '') +
       '</section>' +
-      '<p class="foot">Voca English · نسخة 1.0 · ٢٤ درس و' + (192) + ' كلمة و' + (159) + ' سؤال.</p>');
+      '<p class="foot">Voca English · ويب 1.0 · أندرويد 1.0 · ٢٤ درس و' + (192) + ' كلمة و' + (159) + ' سؤال.</p>');
     var nameEl = $("#pname");
     if (nameEl) nameEl.addEventListener("keydown", function (e) { if (e.key === "Enter") nameEl.blur(); });
     var rate = $("#rate");
