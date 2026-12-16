@@ -6,9 +6,9 @@ window.GRAMMAR = {
       title: "فعل to be: am / is / are",
       short: "أساس كل جملة",
       ar: [
-        ["اختيار الفعل حسب الفاعل: am مع أنا، is مع هو وهي، are مع أنت وإحنا وهم."],
+        ["اختيار الفعل حسب الفاعل: صيغة مع أنا، وصيغة مع هو وهي، وصيغة مع أنت وإحنا وهم.", "am with I · is with he / she · are with you / we / they"],
         ["بنستخدمه للتعريف بالنفس والوصف.", "I am a manager. She is busy."],
-        ["في النفي بنحط not بعد الفعل.", "I am not ready. He is not here."],
+        ["في النفي بنحط أداة النفي بعد الفعل.", "not: I am not ready. He is not here."],
         ["في السؤال بنقدّم الفعل على الفاعل.", "Are you available?"]
       ],
       examples: [
@@ -32,8 +32,8 @@ window.GRAMMAR = {
       ar: [
         ["المضارع البسيط للعادة والروتين اللي بيتكرر.", "I work every day. He works."],
         ["المضارع المستمر للحاجة اللي بتحصل دلوقتي.", "I am working now."],
-        ["مع هو وهي بنزود s في آخر الفعل في المضارع البسيط."],
-        ["كلمات بتفرّق بينهم: every day و usually للبسيط، و now و at the moment للمستمر."]
+        ["مع هو وهي بنزود حرف في آخر الفعل في المضارع البسيط.", "s with he / she / it: he works, she likes"],
+        ["كلمات بتفرّق بينهم: كلمات التكرار للبسيط، وكلمات اللحظة الحالية للمستمر.", "every day / usually → simple · now / at the moment → continuous"]
       ],
       examples: [
         { en: "I usually answer emails before nine.", ar: "عادةً برد على الإيميلات قبل تسعة." },
@@ -54,10 +54,10 @@ window.GRAMMAR = {
       title: "الماضي البسيط",
       short: "yesterday, last week",
       ar: [
-        ["الأفعال المنتظمة بنزود ed في آخرها.", "work → worked"],
-        ["الأفعال الشاذة بتتغير خالص ومش بتاخد ed.", "go → went، buy → bought، see → saw"],
-        ["النفي والسؤال بـ did، والفعل يرجع لصورته الأصلية.", "I did not go. Did you see?"],
-        ["كلمات بتدل عليه: yesterday و last week و two days ago."]
+        ["الأفعال المنتظمة بنزود مقطع في آخرها.", "ed: work → worked"],
+        ["الأفعال الشاذة بتتغير خالص ومش بتاخد نفس المقطع.", "go → went, buy → bought, see → saw"],
+        ["النفي والسؤال بفعل مساعد، والفعل يرجع لصورته الأصلية.", "did: I did not go. Did you see?"],
+        ["كلمات بتدل عليه: إمبارح، والأسبوع اللي فات، ومن يومين.", "yesterday · last week · two days ago"]
       ],
       examples: [
         { en: "I sent the report yesterday.", ar: "بعت التقرير امبارح." },
@@ -78,10 +78,10 @@ window.GRAMMAR = {
       title: "المضارع التام",
       short: "have/has + التصريف التالت",
       ar: [
-        ["بنستخدم have أو has مع التصريف التالت للفعل.", "I have finished. She has sent it."],
+        ["بنستخدم فعل الملكية مع التصريف التالت للفعل.", "have / has + past participle: I have finished. She has sent it."],
         ["بيوصّل الماضي بالحاضر: حاجة حصلت وأثرها لسه موجود."],
-        ["already معناها خلاص، just معناها لسه حالًا، yet معناها لسه في النفي والسؤال."],
-        ["since مع نقطة وقت، و for مع مدة.", "since 2021 / for three years"]
+        ["كلمات صغيرة بتوضح التوقيت: خلاص، ولسه حالًا، ولسه في النفي والسؤال.", "already · just · yet"],
+        ["كلمة لنقطة وقت، وكلمة لمدة.", "since 2021 / for three years"]
       ],
       examples: [
         { en: "I have already sent the report.", ar: "أنا بعت التقرير خلاص." },
@@ -102,9 +102,9 @@ window.GRAMMAR = {
       title: "a / an / the",
       short: "أدوات التعريف",
       ar: [
-        ["a قبل الكلمة اللي بتبدأ بصوت ساكن.", "a book، a meeting"],
-        ["an قبل الكلمة اللي بتبدأ بصوت متحرك.", "an email، an hour"],
-        ["the للحاجة المعروفة أو المحددة.", "the report I sent"],
+        ["أداة النكرة قبل الكلمة اللي بتبدأ بصوت ساكن.", "a + consonant sound: a book, a meeting"],
+        ["أداة النكرة التانية قبل الكلمة اللي بتبدأ بصوت متحرك.", "an + vowel sound: an email, an hour"],
+        ["أداة التعريف للحاجة المعروفة أو المحددة.", "the: the report I sent"],
         ["من غير أداة للجمع العام.", "We need new clients."]
       ],
       examples: [
@@ -126,10 +126,10 @@ window.GRAMMAR = {
       title: "حروف الجر للوقت والمكان",
       short: "in / on / at",
       ar: [
-        ["at للوقت المحدد بالساعة.", "at nine، at noon"],
-        ["on لليوم والتاريخ.", "on Monday، on 5 May"],
-        ["in للشهر والسنة والفترة.", "in March، in 2026، in the morning"],
-        ["للمكان: in للداخل، on للسطح، at لنقطة محددة."]
+        ["حرف جر للوقت المحدد بالساعة.", "at: at nine, at noon"],
+        ["حرف جر لليوم والتاريخ.", "on: on Monday, on 5 May"],
+        ["حرف جر للشهر والسنة والفترة.", "in: in March, in 2026, in the morning"],
+        ["للمكان: حرف للداخل، وحرف للسطح، وحرف لنقطة محددة.", "in / on / at: in the room, on the desk, at the door"]
       ],
       examples: [
         { en: "The meeting is at nine on Monday.", ar: "الاجتماع الساعة تسعة يوم الاثنين." },
@@ -150,10 +150,10 @@ window.GRAMMAR = {
       title: "الأفعال المساعدة: can, must, should, have to",
       short: "القدرة والإلزام والنصيحة",
       ar: [
-        ["can يقدر، must لازم، should نصيحة، have to إجبار من برّه."],
-        ["بعدهم الفعل بييجي على صورته الأصلية بدون to، ما عدا have to."],
-        ["النفي: mustn't ممنوع، و don't have to مش لازم."],
-        ["مفيش s في آخر الفعل مع هو وهي.", "He can swim — not He cans."]
+        ["أفعال مساعدة: واحد للقدرة، وواحد للإلزام، وواحد للنصيحة، وواحد لإجبار من برّه.", "can · must · should · have to"],
+        ["بعدهم الفعل بييجي على صورته الأصلية بدون حرف الجر، ما عدا الأخير.", "can swim, must go, should call · but: have to go"],
+        ["النفي: صيغة معناها ممنوع، وصيغة معناها مش لازم.", "mustn't = forbidden · don't have to = not necessary"],
+        ["مفيش حرف في آخر الفعل مع هو وهي.", "He can swim — not He cans."]
       ],
       examples: [
         { en: "You should confirm the time by Tuesday.", ar: "لازم تأكد الميعاد قبل التلات." },
@@ -175,9 +175,9 @@ window.GRAMMAR = {
       short: "الشرط الأول والتاني",
       ar: [
         ["الشرط الأول لحاجة ممكن تحصل: شرط في المضارع ونتيجة بالمستقبل.", "If it rains, we will stay."],
-        ["الشرط التاني لحاجة خيالية: شرط في الماضي ونتيجة بـ would.", "If I had time, I would come."],
-        ["في الشرط التاني بنستخدم were مع كل الضمائر في الكلام الرسمي.", "If I were you..."],
-        ["مش بنستخدم will بعد أداة الشرط."]
+        ["الشرط التاني لحاجة خيالية: شرط في الماضي ونتيجة بأداة شرط تانية.", "would: If I had time, I would come."],
+        ["في الشرط التاني بنستخدم صيغة خاصة مع كل الضمائر في الكلام الرسمي.", "were: If I were you..."],
+        ["مش بنستخدم أداة المستقبل بعد أداة الشرط.", "will goes in the result: If it rains, we will stay."]
       ],
       examples: [
         { en: "If the budget is approved, we will launch in March.", ar: "لو الميزانية اتوافقت، هنطلق في مارس." },
@@ -200,9 +200,9 @@ window.GRAMMAR = {
       title: "فعل to be: am / is / are",
       short: "أول قاعدة تحتاجها",
       ar: [
-        ["مع أنا بنستخدم am، ومع هو وهي is، ومع أنت وإحنا وهم are."],
+        ["مع أنا بنستخدم صيغة، ومع هو وهي صيغة، ومع أنت وإحنا وهم صيغة تالتة.", "am with I · is with he / she · are with you / we / they"],
         ["بنستخدمه للتعريف والوصف.", "I am a student. She is happy."],
-        ["النفي بزيادة not بعد الفعل.", "I am not ready."],
+        ["النفي بزيادة أداة النفي بعد الفعل.", "not: I am not ready."],
         ["السؤال بتقديم الفعل على الفاعل.", "Are you ready?"]
       ],
       examples: [
@@ -225,9 +225,9 @@ window.GRAMMAR = {
       short: "كل يوم، عادة",
       ar: [
         ["بنستخدمه للحاجات اللي بنعملها كل يوم.", "I work."],
-        ["مع هو وهي بنزود s في آخر الفعل.", "He works. She likes tea."],
-        ["النفي بـ don't أو doesn't، والفعل يرجع لأصله.", "He doesn't work."],
-        ["السؤال بـ Do أو Does.", "Do you work? Does he work?"]
+        ["مع هو وهي بنزود حرف في آخر الفعل.", "s: He works. She likes tea."],
+        ["النفي بفعل مساعد، والفعل يرجع لأصله.", "don't / doesn't: He doesn't work."],
+        ["السؤال بفعل مساعد.", "Do / Does: Do you work? Does he work?"]
       ],
       examples: [
         { en: "I drink coffee every morning.", ar: "بشرب قهوة كل صباح." },
@@ -248,10 +248,10 @@ window.GRAMMAR = {
       title: "الجمع: s و es",
       short: "أكتر من واحد",
       ar: [
-        ["بنزود s في الحالة العادية.", "book → books"],
-        ["الكلمات اللي بتخلص بـ s أو sh أو ch أو x أو o بنزود es.", "bus → buses، box → boxes"],
-        ["لو الكلمة بتخلص بحرف ساكن وبعده y، بنحوّل الـ y لـ ies.", "city → cities"],
-        ["فيه جمع شاذ بيتغير خالص.", "man → men، child → children، foot → feet"]
+        ["بنزود حرف في الحالة العادية.", "s: book → books"],
+        ["الكلمات اللي بتخلص بأصوات معينة بنزود مقطع كامل.", "es after s / sh / ch / x / o: bus → buses, box → boxes"],
+        ["لو الكلمة بتخلص بحرف ساكن وبعده حرف علة، بنحوّل الآخر لصيغة تانية.", "y → ies: city → cities"],
+        ["فيه جمع شاذ بيتغير خالص.", "man → men, child → children, foot → feet"]
       ],
       examples: [
         { en: "There are three boxes on the table.", ar: "فيه تلات صناديق على الترابيزة." },
@@ -272,9 +272,9 @@ window.GRAMMAR = {
       title: "There is / There are",
       short: "فيه / موجود",
       ar: [
-        ["There is مع المفرد.", "There is a book."],
-        ["There are مع الجمع.", "There are two books."],
-        ["النفي بـ isn't أو aren't.", "There isn't a bank here."],
+        ["صيغة للمفرد: كلمة إشارة للموجود.", "There is + singular: There is a book."],
+        ["صيغة للجمع: نفس الكلمة بصيغة الجمع.", "There are + plural: There are two books."],
+        ["النفي بصيغة النفي من نفس الفعل.", "isn't / aren't: There isn't a bank here."],
         ["السؤال بتقديم الفعل.", "Is there a bank? Are there books?"]
       ],
       examples: [
@@ -296,10 +296,10 @@ window.GRAMMAR = {
       title: "الماضي البسيط",
       short: "امبارح، الأسبوع اللي فات",
       ar: [
-        ["الأفعال المنتظمة بنزود ed.", "play → played"],
-        ["الأفعال الشاذة بتتغير خالص.", "go → went، see → saw، eat → ate"],
-        ["النفي بـ didn't والفعل يرجع لأصله.", "I didn't go."],
-        ["السؤال بـ Did.", "Did you see?"]
+        ["الأفعال المنتظمة بنزود مقطع في الآخر.", "ed: play → played"],
+        ["الأفعال الشاذة بتتغير خالص.", "go → went, see → saw, eat → ate"],
+        ["النفي بفعل مساعد والفعل يرجع لأصله.", "didn't: I didn't go."],
+        ["السؤال بفعل مساعد.", "Did: Did you see?"]
       ],
       examples: [
         { en: "I visited my family yesterday.", ar: "زرت عيلتي امبارح." },
@@ -320,10 +320,10 @@ window.GRAMMAR = {
       title: "المقارنة والتفضيل",
       short: "أكبر، أحسن",
       ar: [
-        ["الصفة القصيرة بنزود er وبعدها than.", "taller than"],
-        ["الصفة الطويلة بنستخدم قبلها more.", "more expensive than"],
-        ["التفضيل: the مع est، أو the most.", "the tallest، the most expensive"],
-        ["فيه صفات شاذة.", "good → better → the best، bad → worse → the worst"]
+        ["الصفة القصيرة بنزود مقطع وبعدها أداة المقارنة.", "er + than: taller than"],
+        ["الصفة الطويلة بنستخدم قبلها كلمة زيادة.", "more: more expensive than"],
+        ["التفضيل: أداة التعريف مع المقطع، أو أداة التعريف مع كلمة الزيادة.", "the + est / the most: the tallest, the most expensive"],
+        ["فيه صفات شاذة.", "good → better → the best, bad → worse → the worst"]
       ],
       examples: [
         { en: "This bag is cheaper than that one.", ar: "الشنطة دي أرخص من دي." },
