@@ -430,7 +430,9 @@
           (done ? (function (sc) { return '<span class="score' + (sc >= 70 ? " good" : sc >= 40 ? " mid" : " low") + '">' + sc + '%</span>'; })(prog().lessons[ls.id].score || 0) : '') +
           '</button>';
       }).join("");
-      return '<section class="level"><div class="lvl-head"><h3>' + esc(lv.title) + '</h3><p>' + esc(lv.note) + '</p></div>' + rows + '</section>';
+      return '<section class="level"><div class="lvl-head"><h3>' + esc(lv.title) + '</h3><p>' + esc(lv.note) + '</p>' +
+        (lv.guide ? '<button class="guide-btn" data-act="open-guide" data-id="' + lv.id + '">' + ic('book') + ' دليل الوحدة</button>' : '') +
+        '</div>' + rows + '</section>';
     }).join("");
 
     shell(hero + '<h2 class="sec">المستويات</h2>' + levels +
@@ -457,8 +459,9 @@
     var ls = found.lesson;
     var S = {
       type: "lesson", trackId: t.id, lesson: ls, level: found.level,
-      steps: ["learn", "listen"],
+      steps: ["learn"].concat(ls.dialogue ? ["dialogue"] : []).concat(["listen"]),
       learnIdx: 0,
+      dlgIdx: 0,
       listen: makeListen(ls, t.id), listenIdx: 0,
       quiz: ls.quiz.map(function (q) { return { q: q, chosen: null }; }), quizIdx: 0,
       read: ls.read ? { r: ls.read, idx: 0, chosen: null, correct: 0 } : null,
@@ -473,7 +476,7 @@
   }
 
   function stepBar(S) {
-    var names = { learn: "تعلّم", listen: "استماع", read: "قراءة", speak: "نطق", quiz: "اختبار" };
+    var names = { learn: "تعلّم", dialogue: "حوار", listen: "استماع", read: "قراءة", speak: "نطق", quiz: "اختبار" };
     var cur = S.steps[S.stepIdx || 0];
     return '<div class="stepbar">' + S.steps.map(function (s) {
       var cls = s === cur ? " on" : (S.steps.indexOf(s) < (S.stepIdx || 0) ? " past" : "");
@@ -492,6 +495,7 @@
     var step = S.steps[S.stepIdx || 0];
     var body = "";
     if (step === "learn") body = stepLearn(S);
+    else if (step === "dialogue") body = stepDialogue(S);
     else if (step === "listen") body = stepListen(S);
     else if (step === "read") body = stepRead(S);
     else if (step === "speak") body = stepSpeak(S);
@@ -513,6 +517,13 @@
     var w = S.lesson.words[S.learnIdx];
     var n = S.lesson.words.length;
     var note = w.note ? '<p class="note">' + esc(w.note) + '</p>' : '';
+    var ph = "";
+    if (S.lesson.phonics) {
+      var pwc = (S.lesson.phonics.words || []).map(function (x) {
+        return '<button class="ph-word" data-act="say" data-text="' + esc(x) + '" dir="ltr">' + esc(x) + ' ' + ic('speaker') + '</button>';
+      }).join("");
+      ph = '<div class="phonics"><b>الصوت ' + esc(S.lesson.phonics.sound) + '</b><div class="ph-words">' + pwc + '</div></div>';
+    }
     return '<section class="card word-card">' +
       '<div class="counter">' + (S.learnIdx + 1) + ' من ' + n + '</div>' +
       '<div class="big-word" dir="ltr">' + esc(w.w) + '</div>' +
@@ -521,7 +532,7 @@
         '<button class="btn say" data-act="say" data-text="' + esc(w.w) + '">' + ic('speaker') + ' اسمع</button>' +
         '<button class="btn say slow" data-act="say" data-slow="1" data-text="' + esc(w.w) + '">' + ic('slow') + ' بطيء</button>' +
       '</div>' +
-      '<div class="meaning">' + esc(w.ar) + '</div>' + note +
+      '<div class="meaning">' + esc(w.ar) + '</div>' + note + ph +
       '<div class="ex" dir="ltr">' + esc(w.ex) + '</div>' +
       '<button class="btn link" data-act="say" data-text="' + esc(w.ex) + '">' + ic('speaker') + ' اسمع الجملة</button>' +
       '<div class="ex-ar">' + esc(w.exAr) + '</div>' +
@@ -534,6 +545,52 @@
         '<button class="btn primary grow" data-act="learn-next">' +
           (S.learnIdx === n - 1 ? "يلا نسمع" : "التالي") + '</button>' +
       '</div>';
+  }
+
+  /* --- step: dialogue (two-speaker listening) --- */
+  function speakLine(text, alt) {
+    if (!window.speechSynthesis) { toast("الجهاز ده مش بيدعم الصوت."); return; }
+    window.speechSynthesis.cancel();
+    var v = pickVoice();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US";
+    if (v) u.voice = v;
+    u.rate = (prog() && prog().settings.rate) || 0.85;
+    u.pitch = alt ? 0.88 : 1.16;
+    window.speechSynthesis.speak(u);
+  }
+  function speakDialogue(lines) {
+    if (!window.speechSynthesis) { toast("الجهاز ده مش بيدعم الصوت."); return; }
+    window.speechSynthesis.cancel();
+    var v = pickVoice();
+    var base = (prog() && prog().settings.rate) || 0.85;
+    lines.forEach(function (ln, i) {
+      var u = new SpeechSynthesisUtterance(ln.text);
+      u.lang = "en-US";
+      if (v) u.voice = v;
+      u.rate = base;
+      u.pitch = i % 2 ? 0.88 : 1.16;
+      window.speechSynthesis.speak(u);
+    });
+  }
+  function stepDialogue(S) {
+    var d = S.lesson.dialogue;
+    var lines = d.lines.map(function (ln, i) {
+      var a = i % 2 === 1;
+      return '<div class="dlg-line' + (a ? " b" : "") + '">' +
+        '<span class="dlg-who">' + esc(ln.who) + '</span>' +
+        '<span class="dlg-txt" dir="ltr">' + esc(ln.text) + '</span>' +
+        '<button class="dlg-play" data-act="dlg-line" data-i="' + i + '" aria-label="اسمع">' + ic('speaker') + '</button>' +
+        (ln.ar ? '<span class="dlg-ar">' + esc(ln.ar) + '</span>' : '') +
+        '</div>';
+    }).join("");
+    return '<section class="card dlg-card">' +
+      '<h3 class="q">' + esc(d.title || "اسمع الحوار") + '</h3>' +
+      '<p class="small muted">اسمع الجملة، وبعدين جرّب تقول دور واحد منهم.</p>' +
+      '<button class="big-say" data-act="dlg-all">' + ic('speaker', 'lg') + '<b>اسمع الحوار كله</b></button>' +
+      '<div class="dlg">' + lines + '</div>' +
+      '<button class="btn primary wide" data-act="dlg-next">يلا نكمل</button>' +
+      '</section>';
   }
 
   /* --- step: listen --- */
@@ -868,6 +925,27 @@
     return best;
   }
 
+  /* ---------------- unit guide ---------------- */
+  function screenGuide(levelId) {
+    var t = track(), lv = null;
+    t.levels.forEach(function (x) { if (x.id === levelId) lv = x; });
+    if (!lv || !lv.guide) { ui.screen = "home"; render(); return; }
+    var g = lv.guide;
+    var points = (g.points || []).map(function (p) { return '<li>' + esc(p) + '</li>'; }).join("");
+    var phrases = (g.phrases || []).map(function (p) {
+      return '<div class="phrase"><span dir="ltr">' + esc(p.en) + '</span><small>' + esc(p.ar) + '</small>' +
+        '<button class="dlg-play" data-act="say" data-text="' + esc(p.en) + '" aria-label="اسمع">' + ic('speaker') + '</button></div>';
+    }).join("");
+    app.innerHTML = '<div class="wrap run-wrap">' + runnerHead(lv.title, "دليل الوحدة", "exit-guide") +
+      '<main class="main">' +
+      '<section class="card"><h3 class="q">' + esc(g.title || "قواعد وعبارات الوحدة") + '</h3>' +
+      '<ul class="guide-list">' + points + '</ul></section>' +
+      (phrases ? '<section class="card"><h3 class="q">عبارات الوحدة</h3>' + phrases + '</section>' : '') +
+      '<button class="btn primary wide" data-act="go" data-screen="home">رجوع للمسار</button>' +
+      '</main></div>';
+    window.scrollTo(0, 0);
+  }
+
   /* ---------------- settings screen ---------------- */
   var installPrompt = null;
   window.addEventListener("beforeinstallprompt", function (e) {
@@ -983,6 +1061,7 @@
       case "review-run": renderReviewRun(); break;
       case "progress": screenProgress(); break;
       case "settings": screenSettings(); break;
+      case "guide": screenGuide(ui.guideLevel); break;
       default: ui.screen = "home"; screenHome();
     }
   }
@@ -999,6 +1078,8 @@
       if (ui.screen !== "review-run") { ui.S = null; resetRec(); }
       render(); return;
     }
+    if (act === "open-guide") { ui.guideLevel = b.getAttribute("data-id"); ui.screen = "guide"; render(); return; }
+    if (act === "exit-guide") { ui.screen = "home"; render(); return; }
     if (act === "open-profiles") { ui.screen = "profiles"; render(); return; }
     if (act === "use-profile") {
       DB.active = b.getAttribute("data-id");
@@ -1031,6 +1112,13 @@
       speak(b.getAttribute("data-text"), b.hasAttribute("data-slow"));
       return;
     }
+    if (act === "dlg-all") { speakDialogue(S.lesson.dialogue.lines); return; }
+    if (act === "dlg-line") {
+      var di = parseInt(b.getAttribute("data-i"), 10);
+      speakLine(S.lesson.dialogue.lines[di].text, di % 2 === 1);
+      return;
+    }
+    if (act === "dlg-next") { nextStep(); return; }
     if (act === "learn-next") {
       S.learnIdx++;
       if (S.learnIdx >= S.lesson.words.length) { S.learnIdx = S.lesson.words.length - 1; nextStep(); }
