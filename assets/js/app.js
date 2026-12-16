@@ -427,7 +427,7 @@
         return '<button class="lesson' + (done ? " done" : "") + (isNext ? " next" : "") + '" data-act="start-lesson" data-id="' + ls.id + '">' +
           '<span class="mark">' + (done ? ic('check') : isNext ? ic('play') : '<i class="mini-dot"></i>') + '</span>' +
           '<span class="ltxt"><b>' + esc(ls.title) + '</b><small>' + sub + '</small></span>' +
-          (done ? '<span class="score">' + (prog().lessons[ls.id].score || 0) + '%</span>' : '') +
+          (done ? (function (sc) { return '<span class="score' + (sc >= 70 ? " good" : sc >= 40 ? " mid" : " low") + '">' + sc + '%</span>'; })(prog().lessons[ls.id].score || 0) : '') +
           '</button>';
       }).join("");
       return '<section class="level"><div class="lvl-head"><h3>' + esc(lv.title) + '</h3><p>' + esc(lv.note) + '</p></div>' + rows + '</section>';

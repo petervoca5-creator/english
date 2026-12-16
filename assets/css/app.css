@@ -282,3 +282,6 @@ input:focus,select:focus{outline:2px solid #c7dbff;border-color:#93b4f8}
 .opt[dir="ltr"]{text-align:left}
 .run-wrap .main{display:flex;flex-direction:column;min-height:calc(100dvh - 150px)}
 .run-wrap .main > .card{margin-top:auto;margin-bottom:auto}
+.score.good{color:var(--ok);background:var(--ok-bg)}
+.score.mid{color:#9a5b00;background:#fff4e0}
+.score.low{color:#7a8699;background:#eef1f7}
