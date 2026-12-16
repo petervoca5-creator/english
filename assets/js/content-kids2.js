@@ -11,10 +11,10 @@ window.TRACKS = window.TRACKS || {};
       guide: {
         title: "قواعد Grade 2",
         points: [
-          ["This للقريب، و That للبعيد.", "This is my bag. That is your bag."],
+          ["للإشارة للقريب بنستخدم كلمة، وللبعيد كلمة تانية.", "This is my bag. That is your bag."],
           ["لوصف الحاجة بعددها.", "It has got four legs."],
-          ["He و She للشخص، و It للحيوان أو الحاجة.", "He is tall. It is small."],
-          ["الجمع: بنزود s، والكلمات اللي بتخلص بـ ch أو sh بنزود es.", "cats, boxes, brushes"],
+          ["للشخص بنستخدم ضميرين حسب النوع، وللحيوان أو الحاجة ضمير تالت.", "He is tall. She is kind. It is small."],
+          ["الجمع: بنزود حرف في الآخر، وبعض الكلمات بنزود مقطع كامل.", "cats, boxes, brushes"],
           ["للتعريف بأفراد العيلة.", "He is my uncle. She is my cousin."]
         ],
         phrases: [
@@ -189,9 +189,9 @@ window.TRACKS = window.TRACKS || {};
         title: "قواعد Grade 3",
         points: [
           ["فعل الكينونة بيتغير حسب الفاعل.", "I am. You are. He is. We are."],
-          ["في المضارع البسيط بنزود s مع هو وهي.", "He goes to school. She likes English."],
-          ["السؤال بيبدأ بـ Do أو Does.", "Do you like maths? Does he play football?"],
-          ["الجمع: بنزود s أو es حسب آخر الكلمة.", "boxes, buses, cats"],
+          ["في المضارع البسيط بنزود حرف مع هو وهي.", "He goes to school. She likes English."],
+          ["السؤال بيبدأ بفعل مساعد.", "Do you like maths? Does he play football?"],
+          ["الجمع بيتغير حسب آخر الكلمة.", "boxes, buses, cats"],
           ["للسؤال عن الوقت، والرد بالساعة.", "What time is it? It is eight o'clock."]
         ],
         phrases: [

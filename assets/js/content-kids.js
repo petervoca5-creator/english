@@ -15,8 +15,8 @@ window.TRACKS.kids = {
       guide: {
         title: "قواعد KG2 في سطرين",
         points: [
-          ["أقول إني أقدر أعمل حاجة بفعل can.", "I can jump."],
-          ["بعزف على آلة بـ play the.", "I play the piano."],
+          ["أقول إني أقدر أعمل حاجة بفعل القدرة.", "can + verb: I can jump."],
+          ["بعزف على آلة، وبنحط أداة التعريف قبل اسم الآلة.", "play the + instrument: I play the piano."],
           ["للسؤال عن مكان حد، والرد بجملة كاملة.", "Where is Dina? She is in the kitchen."],
           ["أفعال اليوم بالترتيب من الصبح للمساء.", "get up, have breakfast, go to school, have dinner, go to bed"]
         ],
@@ -192,10 +192,10 @@ window.TRACKS.kids = {
         title: "قواعد Grade 1",
         points: [
           ["للسؤال عن الاسم، والرد باسمك.", "What's your name? My name is Ali."],
-          ["This للقريب، و That للبعيد.", "This is a pen. That is a door."],
-          ["بنحط the قبل الحاجة، وبنقول لونها.", "The grass is green."],
+          ["للإشارة للقريب بنستخدم كلمة، وللبعيد كلمة تانية.", "This is a pen. That is a door."],
+          ["بنحط أداة التعريف قبل الحاجة، وبنقول لونها.", "The grass is green."],
           ["للسؤال عن العدد، والرد بعدد.", "How many books? There are four."],
-          ["عندي حاجة، بنستخدم has got للملكية.", "I have got two sisters."]
+          ["للملكية بنستخدم صيغة خاصة معناها عندي.", "have got: I have got two sisters."]
         ],
         phrases: [
           { en: "What's your name?", ar: "اسمك إيه؟" },
