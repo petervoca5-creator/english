@@ -177,7 +177,7 @@ window.GRAMMAR = {
         ["الشرط الأول لحاجة ممكن تحصل: شرط في المضارع ونتيجة بالمستقبل.", "If it rains, we will stay."],
         ["الشرط التاني لحاجة خيالية: شرط في الماضي ونتيجة بأداة شرط تانية.", "would: If I had time, I would come."],
         ["في الشرط التاني بنستخدم صيغة خاصة مع كل الضمائر في الكلام الرسمي.", "were: If I were you..."],
-        ["مش بنستخدم أداة المستقبل بعد أداة الشرط.", "will goes in the result: If it rains, we will stay."]
+        ["مش بنستخدم أداة المستقبل بعد أداة الشرط.", "will + verb in the result: If it rains, we will stay."]
       ],
       examples: [
         { en: "If the budget is approved, we will launch in March.", ar: "لو الميزانية اتوافقت، هنطلق في مارس." },
