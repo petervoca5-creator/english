@@ -1,278 +1,362 @@
-/* Voca English — مسار الأطفال (KG2 → Grade 3). محتوى مكتوب يدويًا. */
+/* Voca English — مسار الأطفال، مبني على منهج وزارة التربية والتعليم المصري (Connect).
+   المستويان الأولان: KG2 و Grade 1. المستويان التاليان في content-kids2.js */
 window.TRACKS = window.TRACKS || {};
 window.TRACKS.kids = {
   id: "kids",
   name: "الأطفال",
   short: "الأطفال",
   emoji: "🎒",
-  tagline: "من KG2 لـ Grade 3: حروف، أصوات، كلمات، وجمل قصيرة",
+  tagline: "منهج المدرسة نفسه: KG2 و Grade 1 و Grade 2 و Grade 3",
   levels: [
     {
-      id: "k-l1",
-      title: "KG2 · الحروف والأصوات",
-      note: "شكل الحرف وصوته مع كلمة تبدأ بيه",
+      id: "kg2",
+      title: "KG2 · Connect",
+      note: "نفس وحدات كتاب KG2: الحركة، الموسيقى، البيت، يومي",
+      guide: {
+        title: "قواعد KG2 في سطرين",
+        points: [
+          "I can + فعل: أقول إني أقدر أعمل حاجة. مثال: I can jump.",
+          "I play the + آلة: بعزف على آلة. مثال: I play the piano.",
+          "Where is …؟ للبحث عن حد، والرد: She is in the kitchen.",
+          "أفعال اليوم بالترتيب: get up، have breakfast، go to school، have dinner، go to bed."
+        ],
+        phrases: [
+          { en: "I can jump.", ar: "أنا أقدر أنط." },
+          { en: "Well done!", ar: "برافو عليك!" },
+          { en: "I play the piano.", ar: "أنا بعزف بيانو." },
+          { en: "Where is Dina?", ar: "فين دينا؟" },
+          { en: "She is in the kitchen.", ar: "هي في المطبخ." }
+        ]
+      },
       lessons: [
         {
-          id: "k1-1",
-          title: "الحروف A – F",
-          goal: "الطفل يعرف شكل الحرف وصوته، ويسمع كلمة تبدأ بيه",
-          minutes: 7,
+          id: "kg2-1",
+          title: "Hop, skip, jump",
+          goal: "أفعال الحركة مع I can، وأرقام ٦ لـ ٨",
+          minutes: 8,
+          phonics: { sound: "k و a", words: ["kick", "kite", "apple", "ant"] },
           words: [
-            { w: "apple", ar: "تُفاحة", ex: "I eat an apple every day.", exAr: "أنا آكل تفاحة كل يوم." },
-            { w: "ball", ar: "كورة", ex: "This is my red ball.", exAr: "دي كورتي الحمراء." },
-            { w: "cat", ar: "قطة", ex: "The cat is sleeping.", exAr: "القطة نايمة." },
-            { w: "dog", ar: "كلب", ex: "My dog is very big.", exAr: "كلبي كبير جدًا." },
-            { w: "egg", ar: "بيضة", ex: "I have an egg for breakfast.", exAr: "عندي بيضة للفطار." },
-            { w: "fish", ar: "سمكة", ex: "The fish is in the water.", exAr: "السمكة في المية." },
-            { w: "ant", ar: "نملة", ex: "The ant is very small.", exAr: "النملة صغيرة جدًا." },
-            { w: "elephant", ar: "فيل", ex: "The elephant is grey.", exAr: "الفيل لونه رمادي." }
+            { w: "run", ar: "يجري", ex: "I can run fast.", exAr: "أنا أقدر أجري بسرعة." },
+            { w: "jump", ar: "ينط", ex: "I can jump high.", exAr: "أنا أقدر أنط عالي." },
+            { w: "hop", ar: "ينقنق على رجل واحدة", ex: "I can hop like a rabbit.", exAr: "أنا أقدر أنقنق زي الأرنب." },
+            { w: "skip", ar: "ينط بالحبل", ex: "I can skip with a rope.", exAr: "أنا أقدر أنط بالحبل." },
+            { w: "kick", ar: "يرفس / يشوط", ex: "I can kick the ball.", exAr: "أنا أقدر أشوط الكورة." },
+            { w: "climb", ar: "يتسلق", ex: "I can climb the tree.", exAr: "أنا أقدر أتسلق الشجرة." },
+            { w: "six", ar: "ستة", ex: "I have six balls.", exAr: "عندي ست كور." },
+            { w: "eight", ar: "تمانية", ex: "There are eight children.", exAr: "فيه تمانية أطفال." }
           ],
+          dialogue: {
+            title: "At Sports Day",
+            lines: [
+              { who: "Omar", text: "I can jump. Can you jump?", ar: "أنا أقدر أنط. إنت تقدر تنط؟" },
+              { who: "Dina", text: "Yes, I can. I can jump, too.", ar: "أيوه أقدر. أنا كمان أقدر أنط." },
+              { who: "Omar", text: "Can you skip?", ar: "تعرف تنط بالحبل؟" },
+              { who: "Dina", text: "No, I can't. But I can run fast.", ar: "لأ، بس أقدر أجري بسرعة." },
+              { who: "Omar", text: "Well done, Dina!", ar: "برافو يا دينا!" }
+            ]
+          },
           quiz: [
-            { q: "كلمة ball تبدأ بحرف إيه؟", o: ["A", "B", "C", "D"], a: 1, why: "ball تبدأ بحرف B وصوته /b/." },
-            { q: "أنهي كلمة تبدأ بحرف A؟", o: ["cat", "egg", "apple", "fish"], a: 2, why: "apple تبدأ بحرف A وصوته /æ/." },
-            { q: "dog معناها إيه؟", o: ["قطة", "كلب", "سمكة", "بيضة"], a: 1 },
-            { q: "فين الحرف D؟", o: ["b", "d", "p", "q"], a: 1, why: "الحرف d بيبدأ من فوق ويلف على اليمين، والـ b بالعكس." },
-            { q: "أنهي كلمة تبدأ بحرف F؟", o: ["fish", "egg", "ball", "ant"], a: 0 },
-            { q: "The cat is sleeping. معناها إيه؟", o: ["القطة نايمة.", "الكلب كبير.", "الفيل رمادي.", "السمكة في المية."], a: 0 }
+            { q: "I can … the ball. (أشوط الكورة)", o: ["kick", "climb", "hop", "skip"], a: 0 },
+            { q: "hop معناها إيه؟", o: ["ينقنق على رجل واحدة", "يجري", "يتسلق", "ينط بالحبل"], a: 0 },
+            { q: "أكمل: I can … fast.", o: ["run", "six", "apple", "kite"], a: 0 },
+            { q: "الرقم اللي بعد سبعة إيه؟", o: ["eight", "six", "five", "nine"], a: 0 },
+            { q: "Dina ردت على Can you jump? بإيه؟", o: ["Yes, I can.", "No, I can't.", "I am six.", "Well done!"], a: 0 },
+            { q: "أنهي كلمة فيها صوت k؟", o: ["kite", "apple", "ant", "egg"], a: 0 }
           ],
           speak: [
-            { text: "apple", ar: "تُفاحة" },
-            { text: "I eat an apple every day.", ar: "أنا آكل تفاحة كل يوم." }
+            { text: "I can jump. Can you jump?", ar: "أنا أقدر أنط. إنت تقدر تنط؟" },
+            { text: "I can run fast.", ar: "أنا أقدر أجري بسرعة." }
           ]
         },
         {
-          id: "k1-2",
-          title: "الحروف G – M",
-          goal: "يكمل الحروف من G لـ M مع أول كلمة لكل حرف",
-          minutes: 7,
+          id: "kg2-2",
+          title: "I play music",
+          goal: "الآلات الموسيقية مع I play the",
+          minutes: 8,
+          phonics: { sound: "p و g", words: ["piano", "pen", "guitar", "green"] },
           words: [
-            { w: "goat", ar: "عَنزة", ex: "The goat is eating grass.", exAr: "العنزة بتاكل حشيش." },
-            { w: "hand", ar: "إيد", ex: "Wash your hands, please.", exAr: "اغسل إيديك، لو سمحت." },
-            { w: "insect", ar: "حشرة", ex: "An insect has six legs.", exAr: "الحشرة عندها ست رجلين." },
-            { w: "jam", ar: "مربى", ex: "I like jam on bread.", exAr: "بحب المربى على العيش." },
-            { w: "kite", ar: "طيّارة ورق", ex: "My kite is in the sky.", exAr: "طيارتي الورقية في السما." },
-            { w: "lion", ar: "أسد", ex: "The lion is strong.", exAr: "الأسد قوي." },
-            { w: "milk", ar: "لبن", ex: "I drink milk at night.", exAr: "بشرب لبن بالليل." },
-            { w: "nose", ar: "مناخير", ex: "Touch your nose.", exAr: "المس مناخيرك." }
+            { w: "drum", ar: "طبل", ex: "I play the drum.", exAr: "أنا بضرب على الطبل." },
+            { w: "guitar", ar: "جيتار", ex: "I play the guitar.", exAr: "أنا بعزف جيتار." },
+            { w: "piano", ar: "بيانو", ex: "I play the piano.", exAr: "أنا بعزف بيانو." },
+            { w: "flute", ar: "ناي", ex: "She plays the flute.", exAr: "هي بتعزف ناي." },
+            { w: "triangle", ar: "مثلث موسيقي", ex: "He plays the triangle.", exAr: "هو بيدق على المثلث." },
+            { w: "sing", ar: "يغني", ex: "We sing a song.", exAr: "إحنا بنغني أغنية." },
+            { w: "dance", ar: "يرقص", ex: "I can dance well.", exAr: "أنا أقدر أرقص كويس." },
+            { w: "music", ar: "موسيقى", ex: "I like music.", exAr: "أنا بحب الموسيقى." }
           ],
+          dialogue: {
+            title: "The talent show",
+            lines: [
+              { who: "Nour", text: "I play the piano. What do you play?", ar: "أنا بعزف بيانو. إنت بتعزف إيه؟" },
+              { who: "Ali", text: "I play the drum. Listen!", ar: "أنا بضرب على الطبل. اسمع!" },
+              { who: "Nour", text: "Wow! Can you sing, too?", ar: "واو! تعرف تغني كمان؟" },
+              { who: "Ali", text: "Yes, I can. Let's sing together!", ar: "أيوه. خلينا نغني مع بعض!" }
+            ]
+          },
           quiz: [
-            { q: "كلمة kite تبدأ بحرف إيه؟", o: ["G", "J", "K", "M"], a: 2 },
-            { q: "أنهي كلمة تبدأ بحرف M؟", o: ["nose", "milk", "lion", "hand"], a: 1 },
-            { q: "lion معناها إيه؟", o: ["أسد", "عنزة", "حشرة", "لبن"], a: 0 },
-            { q: "فين الحرف اللي في أول كلمة jam؟", o: ["G", "J", "Y", "H"], a: 1, why: "jam تبدأ بحرف J وصوته /dʒ/ زي الجيم المصري." },
-            { q: "Touch your nose. معناها إيه؟", o: ["المس مناخيرك.", "اغسل إيديك.", "اشرب اللبن.", "افتح الكتاب."], a: 0 },
-            { q: "أنهي كلمة تبدأ بحرف H؟", o: ["goat", "hand", "insect", "jam"], a: 1 }
+            { q: "أكمل: I play the … (بيانو)", o: ["piano", "drum", "flute", "music"], a: 0 },
+            { q: "drum معناها إيه؟", o: ["طبل", "جيتار", "ناي", "بيانو"], a: 0 },
+            { q: "نقول: I … the guitar.", o: ["play", "can", "sing", "dance"], a: 0 },
+            { q: "أنهي واحدة بنعملها بصوتنا؟", o: ["sing", "drum", "piano", "triangle"], a: 0 },
+            { q: "Ali بيعزف على إيه؟", o: ["the drum", "the piano", "the flute", "the guitar"], a: 0 },
+            { q: "أنهي كلمة فيها صوت g؟", o: ["guitar", "piano", "pen", "flute"], a: 0 }
           ],
           speak: [
-            { text: "kite", ar: "طيّارة ورق" },
-            { text: "The lion is strong.", ar: "الأسد قوي." }
+            { text: "I play the drum. Listen!", ar: "أنا بضرب على الطبل. اسمع!" },
+            { text: "I play the piano.", ar: "أنا بعزف بيانو." }
+          ]
+        },
+        {
+          id: "kg2-3",
+          title: "My home",
+          goal: "أوضة البيت مع Where is …؟",
+          minutes: 8,
+          phonics: { sound: "i و u", words: ["in", "ink", "up", "umbrella"] },
+          words: [
+            { w: "house", ar: "بيت", ex: "My house is big.", exAr: "بيتي كبير." },
+            { w: "kitchen", ar: "مطبخ", ex: "Mum is in the kitchen.", exAr: "ماما في المطبخ." },
+            { w: "bathroom", ar: "حمام", ex: "The bathroom is small.", exAr: "الحمام صغير." },
+            { w: "bedroom", ar: "أوضة النوم", ex: "I sleep in my bedroom.", exAr: "أنا بنام في أوضة نومي." },
+            { w: "living room", ar: "أوضة الجلوس", ex: "We watch TV in the living room.", exAr: "إحنا بنتفرج على التلفزيون في أوضة الجلوس." },
+            { w: "garden", ar: "جنينة", ex: "The garden is green.", exAr: "الجنينة خضراء." },
+            { w: "door", ar: "باب", ex: "Open the door, please.", exAr: "افتح الباب، لو سمحت." },
+            { w: "window", ar: "شباك", ex: "The window is open.", exAr: "الشباك مفتوح." }
+          ],
+          dialogue: {
+            title: "Hide and seek",
+            lines: [
+              { who: "Mum", text: "Where is Dina?", ar: "فين دينا؟" },
+              { who: "Ali", text: "She is in the bedroom.", ar: "هي في أوضة النوم." },
+              { who: "Mum", text: "No, she isn't. Where is she?", ar: "لأ، مش هناك. هي فين؟" },
+              { who: "Ali", text: "Look! She is in the garden.", ar: "بص! هي في الجنينة." }
+            ]
+          },
+          quiz: [
+            { q: "فين بنطبخ؟", o: ["in the kitchen", "in the bedroom", "in the bathroom", "in the garden"], a: 0 },
+            { q: "bedroom معناها إيه؟", o: ["أوضة النوم", "أوضة الجلوس", "مطبخ", "حمام"], a: 0 },
+            { q: "أكمل: Where … Dina?", o: ["is", "are", "am", "can"], a: 0 },
+            { q: "She is … the garden.", o: ["in", "on", "at", "to"], a: 0 },
+            { q: "أنهي حاجة بنفتحها وندخل منها؟", o: ["door", "window", "garden", "house"], a: 0 },
+            { q: "أنهي كلمة فيها صوت u؟", o: ["umbrella", "ink", "in", "insect"], a: 0 }
+          ],
+          speak: [
+            { text: "Where is Dina? She is in the garden.", ar: "فين دينا؟ هي في الجنينة." },
+            { text: "Mum is in the kitchen.", ar: "ماما في المطبخ." }
+          ]
+        },
+        {
+          id: "kg2-4",
+          title: "My day",
+          goal: "روتين اليوم من الصحيان للنوم",
+          minutes: 8,
+          phonics: { sound: "l و q", words: ["leg", "lion", "queen", "quiet"] },
+          words: [
+            { w: "get up", ar: "أصحى من النوم", ex: "I get up at seven.", exAr: "بصحى الساعة سبعة." },
+            { w: "have breakfast", ar: "أفطر", ex: "I have breakfast with Mum.", exAr: "بفطر مع ماما." },
+            { w: "go to school", ar: "أروح المدرسة", ex: "I go to school at eight.", exAr: "بروح المدرسة الساعة تمانية." },
+            { w: "have lunch", ar: "أتغدى", ex: "We have lunch at school.", exAr: "بنتغدى في المدرسة." },
+            { w: "play", ar: "ألعب", ex: "I play with my friends.", exAr: "بلعب مع أصحابي." },
+            { w: "have dinner", ar: "أتعشى", ex: "We have dinner at eight.", exAr: "بنتعشى الساعة تمانية." },
+            { w: "go to bed", ar: "أنام", ex: "I go to bed at nine.", exAr: "بنام الساعة تسعة." },
+            { w: "sleep", ar: "ينام", ex: "The baby sleeps a lot.", exAr: "البيبي بينام كتير." }
+          ],
+          dialogue: {
+            title: "My morning",
+            lines: [
+              { who: "Dad", text: "Good morning! Get up, Ali.", ar: "صباح الخير! أصحى يا علي." },
+              { who: "Ali", text: "Good morning, Dad. I have breakfast now.", ar: "صباح الخير يا بابا. بفطر دلوقتي." },
+              { who: "Dad", text: "Then you go to school.", ar: "بعد كده بتروح المدرسة." },
+              { who: "Ali", text: "Yes. I play with my friends there.", ar: "أيوه. بلعب مع أصحابي هناك." }
+            ]
+          },
+          quiz: [
+            { q: "أكمل: I … up at seven.", o: ["get", "go", "have", "play"], a: 0 },
+            { q: "have breakfast معناها إيه؟", o: ["أفطر", "أتعشى", "أتغدى", "أنام"], a: 0 },
+            { q: "بعد الفطار بنعمل إيه؟", o: ["go to school", "go to bed", "have dinner", "sleep"], a: 0 },
+            { q: "أكمل: I go to … at nine.", o: ["bed", "school", "lunch", "up"], a: 0 },
+            { q: "أنهي واحدة بتحصل آخر اليوم؟", o: ["go to bed", "get up", "have breakfast", "go to school"], a: 0 },
+            { q: "أنهي كلمة فيها صوت q؟", o: ["queen", "leg", "lion", "lemon"], a: 0 }
+          ],
+          speak: [
+            { text: "I get up at seven and I have breakfast.", ar: "بصحى الساعة سبعة وبفطر." },
+            { text: "I go to bed at nine.", ar: "بنام الساعة تسعة." }
           ]
         }
       ]
     },
     {
-      id: "k-l2",
-      title: "KG2 · كلماتي الأولى",
-      note: "كلمات البيت والألوان والأرقام",
+      id: "g1",
+      title: "Grade 1 · Connect",
+      note: "نفس وحدات أولى ابتدائي: المدرسة، الألوان والأشكال، العيلة",
+      guide: {
+        title: "قواعد Grade 1",
+        points: [
+          "What's your name? والرد: My name is …",
+          "This is a … للقريب، و That is a … للبعيد.",
+          "The + حاجة + لون: The grass is green.",
+          "How many …؟ للسؤال عن العدد، والرد: There are four.",
+          "I have got … عندي حاجة. مثال: I have got two sisters."
+        ],
+        phrases: [
+          { en: "What's your name?", ar: "اسمك إيه؟" },
+          { en: "My name is Omar.", ar: "اسمي عمر." },
+          { en: "Stand up. Sit down.", ar: "قف. اقعد." },
+          { en: "What's this?", ar: "ده إيه؟" },
+          { en: "How many brothers do you have?", ar: "عندك كام أخ؟" }
+        ]
+      },
       lessons: [
         {
-          id: "k2-1",
-          title: "العيلة",
-          goal: "يسمي أفراد عيلته بالإنجليزي",
-          minutes: 7,
+          id: "g1-1",
+          title: "Welcome to my school",
+          goal: "أدوات الفصل، التعريف بالنفس، وأوامر الفصل",
+          minutes: 10,
+          phonics: { sound: "Tt /t/ و Ii /ɪ/", words: ["tomato", "table", "tree", "ink"] },
           words: [
-            { w: "mother", ar: "ماما", ex: "My mother cooks for us.", exAr: "ماما بتطبخ لنا." },
-            { w: "father", ar: "بابا", ex: "My father works in an office.", exAr: "بابا بيشتغل في مكتب." },
-            { w: "brother", ar: "أخ", ex: "My brother plays with me.", exAr: "أخويا بيلعب معايا." },
-            { w: "sister", ar: "أخت", ex: "She is my sister.", exAr: "دي أختي." },
-            { w: "baby", ar: "بيبي", ex: "The baby is crying.", exAr: "البيبي بيعيط." },
+            { w: "teacher", ar: "مدرّس", ex: "My teacher is kind.", exAr: "مدرّسي طيب." },
+            { w: "board", ar: "سبورة", ex: "Look at the board.", exAr: "بص على السبورة." },
+            { w: "desk", ar: "مكتب", ex: "This is my desk.", exAr: "ده مكتبي." },
+            { w: "chair", ar: "كرسي", ex: "Sit on the chair.", exAr: "اقعد على الكرسي." },
+            { w: "book", ar: "كتاب", ex: "Open your book.", exAr: "افتح كتابك." },
+            { w: "pencil", ar: "قلم رصاص", ex: "I have a pencil.", exAr: "عندي قلم رصاص." },
+            { w: "bag", ar: "شنطة", ex: "My bag is blue.", exAr: "شنطتي زرقاء." },
+            { w: "friend", ar: "صاحب", ex: "Ali is my friend.", exAr: "علي صاحبي." }
+          ],
+          dialogue: {
+            title: "First day at school",
+            lines: [
+              { who: "Teacher", text: "Good morning, children. What's your name?", ar: "صباح الخير يا أولاد. اسمك إيه؟" },
+              { who: "Mariam", text: "Good morning. My name is Mariam.", ar: "صباح الخير. اسمي مريم." },
+              { who: "Teacher", text: "Stand up, Mariam. Open your book.", ar: "قفي يا مريم. افتحي كتابك." },
+              { who: "Mariam", text: "Yes, teacher. This is my book.", ar: "حاضر يا مستر. ده كتابي." }
+            ]
+          },
+          quiz: [
+            { q: "أكمل: What's your …?", o: ["name", "bag", "book", "chair"], a: 0 },
+            { q: "بنكتب على إيه في الفصل؟", o: ["the board", "the bag", "the chair", "the door"], a: 0 },
+            { q: "أكمل: … is my desk. (قريب مني)", o: ["This", "That", "Those", "Them"], a: 0 },
+            { q: "Open your book. معناها إيه؟", o: ["افتح كتابك.", "اقفل كتابك.", "خد كتابك.", "اقعد."], a: 0 },
+            { q: "أكمل: Ali is my …", o: ["friend", "desk", "pencil", "board"], a: 0 },
+            { q: "أنهي كلمة فيها صوت /t/؟", o: ["table", "ink", "insect", "apple"], a: 0 }
+          ],
+          speak: [
+            { text: "Good morning. My name is Mariam.", ar: "صباح الخير. اسمي مريم." },
+            { text: "Open your book, please.", ar: "افتح كتابك، لو سمحت." }
+          ]
+        },
+        {
+          id: "g1-2",
+          title: "The garden of colours and shapes",
+          goal: "الألوان والأشكال مع What's this?",
+          minutes: 10,
+          phonics: { sound: "Ss /s/ و Aa /æ/", words: ["sun", "star", "snake", "ant"] },
+          words: [
+            { w: "red", ar: "أحمر", ex: "The flower is red.", exAr: "الزهرة حمراء." },
+            { w: "blue", ar: "أزرق", ex: "The sky is blue.", exAr: "السما زرقاء." },
+            { w: "green", ar: "أخضر", ex: "The grass is green.", exAr: "الحشيش أخضر." },
+            { w: "yellow", ar: "أصفر", ex: "The sun is yellow.", exAr: "الشمس صفراء." },
+            { w: "circle", ar: "دايرة", ex: "The sun is a circle.", exAr: "الشمس دايرة." },
+            { w: "square", ar: "مربع", ex: "The window is a square.", exAr: "الشباك مربع." },
+            { w: "triangle", ar: "مثلث", ex: "The tree is a triangle.", exAr: "الشجرة مثلث." },
+            { w: "tree", ar: "شجرة", ex: "The tree is tall.", exAr: "الشجرة طويلة." }
+          ],
+          dialogue: {
+            title: "In the garden",
+            lines: [
+              { who: "Nour", text: "What's this?", ar: "ده إيه؟" },
+              { who: "Omar", text: "This is a flower. It is red.", ar: "دي زهرة. لونها أحمر." },
+              { who: "Nour", text: "And what's that?", ar: "وده إيه؟" },
+              { who: "Omar", text: "That is a tree. The tree is green.", ar: "دي شجرة. الشجرة خضراء." }
+            ]
+          },
+          quiz: [
+            { q: "أكمل: The sky is …", o: ["blue", "red", "yellow", "green"], a: 0 },
+            { q: "الشمس شكلها إيه؟", o: ["a circle", "a square", "a triangle", "a tree"], a: 0 },
+            { q: "أكمل: What's …?", o: ["this", "is", "are", "am"], a: 0 },
+            { q: "triangle معناها إيه؟", o: ["مثلث", "مربع", "دايرة", "شجرة"], a: 0 },
+            { q: "أكمل: The grass is …", o: ["green", "blue", "red", "yellow"], a: 0 },
+            { q: "أنهي كلمة فيها صوت /s/؟", o: ["sun", "ant", "apple", "ink"], a: 0 }
+          ],
+          speak: [
+            { text: "What's this? This is a red flower.", ar: "ده إيه؟ دي زهرة حمراء." },
+            { text: "The sky is blue.", ar: "السما زرقاء." }
+          ]
+        },
+        {
+          id: "g1-3",
+          title: "I love my family",
+          goal: "أفراد العيلة مع This is my و How many",
+          minutes: 10,
+          phonics: { sound: "مراجعة الحروف", words: ["mother", "father", "sister", "brother"] },
+          words: [
+            { w: "father", ar: "بابا", ex: "This is my father.", exAr: "ده بابا." },
+            { w: "mother", ar: "ماما", ex: "My mother cooks well.", exAr: "ماما بتطبخ حلو." },
+            { w: "brother", ar: "أخ", ex: "I have one brother.", exAr: "عندي أخ واحد." },
+            { w: "sister", ar: "أخت", ex: "I have two sisters.", exAr: "عندي أختين." },
+            { w: "grandfather", ar: "جدو", ex: "My grandfather is old.", exAr: "جدو كبير في السن." },
             { w: "grandmother", ar: "تيتة", ex: "My grandmother tells stories.", exAr: "تيتة بتحكي قصص." },
-            { w: "grandfather", ar: "جدو", ex: "My grandfather drinks tea.", exAr: "جدو بيشرب شاي." },
+            { w: "parents", ar: "الأب والأم", ex: "My parents are kind.", exAr: "أبويّا وأمي طيبين." },
             { w: "family", ar: "عيلة", ex: "I love my family.", exAr: "بحب عيلتي." }
           ],
-          quiz: [
-            { q: "mother معناها إيه؟", o: ["بابا", "ماما", "أخت", "بيبي"], a: 1 },
-            { q: "أخ بالإنجليزي إيه؟", o: ["sister", "brother", "baby", "family"], a: 1 },
-            { q: "I love my family. معناها إيه؟", o: ["بحب عيلتي.", "بابا بيشتغل.", "البيبي بيعيط.", "جدو بيشرب شاي."], a: 0 },
-            { q: "اللي بتحكي القصص في الجملة دي مين؟", o: ["My sister", "My mother", "My grandmother", "My father"], a: 2 },
-            { q: "كلمة تبدأ بحرف B؟", o: ["baby", "mother", "sister", "family"], a: 0 },
-            { q: "She is my …؟", o: ["brother", "father", "sister", "grandfather"], a: 2 }
-          ],
-          speak: [
-            { text: "I love my family.", ar: "بحب عيلتي." },
-            { text: "mother", ar: "ماما" }
-          ]
-        },
-        {
-          id: "k2-2",
-          title: "الألوان والأرقام",
-          goal: "يعرف الألوان الأساسية ويعد لثلاثة",
-          minutes: 7,
-          words: [
-            { w: "red", ar: "أحمر", ex: "The apple is red.", exAr: "التفاحة حمراء." },
-            { w: "blue", ar: "أزرق", ex: "The sky is blue.", exAr: "السما زرقاء." },
-            { w: "green", ar: "أخضر", ex: "The leaves are green.", exAr: "الورق أخضر." },
-            { w: "yellow", ar: "أصفر", ex: "The sun is yellow.", exAr: "الشمس صفراء." },
-            { w: "black", ar: "أسود", ex: "My cat is black.", exAr: "قطتي سوداء." },
-            { w: "one", ar: "واحد", ex: "I have one pencil.", exAr: "عندي قلم واحد." },
-            { w: "two", ar: "اتنين", ex: "I have two eyes.", exAr: "عندي عينين." },
-            { w: "three", ar: "تلاتة", ex: "There are three balls.", exAr: "فيه تلات كور." }
-          ],
-          quiz: [
-            { q: "لون السما إيه؟", o: ["red", "blue", "green", "black"], a: 1 },
-            { q: "green معناها إيه؟", o: ["أحمر", "أصفر", "أخضر", "أسود"], a: 2 },
-            { q: "I have two eyes. معناها إيه؟", o: ["عندي عينين.", "عندي قلم واحد.", "فيه تلات كور.", "قطتي سوداء."], a: 0 },
-            { q: "فيه ٣ كور بالإنجليزي؟", o: ["one ball", "two balls", "three balls", "black balls"], a: 2 },
-            { q: "أنهي كلمة لون؟", o: ["two", "yellow", "three", "ball"], a: 1 },
-            { q: "The sun is …؟", o: ["blue", "black", "yellow", "green"], a: 2 }
-          ],
-          speak: [
-            { text: "The sky is blue.", ar: "السما زرقاء." },
-            { text: "yellow", ar: "أصفر" }
-          ]
-        }
-      ]
-    },
-    {
-      id: "k-l3",
-      title: "Grade 1 – 2 · جمل قصيرة",
-      note: "كلمات المدرسة وأفعال كل يوم",
-      lessons: [
-        {
-          id: "k3-1",
-          title: "أدوات المدرسة",
-          goal: "يقول This is my … ويسمي أدواته",
-          minutes: 8,
-          words: [
-            { w: "book", ar: "كتاب", ex: "This is my English book.", exAr: "ده كتاب الإنجليزي بتاعي." },
-            { w: "pencil", ar: "قلم رصاص", ex: "Can I have a pencil?", exAr: "ممكن قلم رصاص؟" },
-            { w: "bag", ar: "شنطة", ex: "My bag is heavy today.", exAr: "شنطتي تقيلة النهاردة." },
-            { w: "teacher", ar: "مدرّس", ex: "The teacher is very kind.", exAr: "المدرّس طيب جدًا." },
-            { w: "classroom", ar: "فصل", ex: "Our classroom is big.", exAr: "فصلنا كبير." },
-            { w: "chair", ar: "كرسي", ex: "Please sit on the chair.", exAr: "اقعد على الكرسي، لو سمحت." },
-            { w: "table", ar: "ترابيزة", ex: "The book is on the table.", exAr: "الكتاب على الترابيزة." },
-            { w: "board", ar: "سبورة", ex: "Look at the board.", exAr: "بص على السبورة." }
-          ],
-          quiz: [
-            { q: "teacher معناها إيه؟", o: ["مدرّس", "شنطة", "سبورة", "كرسي"], a: 0 },
-            { q: "أكمل: This is my … (الكتاب)", o: ["chair", "book", "table", "bag"], a: 1 },
-            { q: "The book is on the table. معناها إيه؟", o: ["الكتاب على الترابيزة.", "الشنطة تقيلة.", "الفصل كبير.", "الكرسي مكسور."], a: 0 },
-            { q: "فين بنكتب في الفصل؟", o: ["on the board", "in the bag", "on the chair", "in the pencil"], a: 0 },
-            { q: "أكمل: Please sit on the …", o: ["book", "chair", "board", "pencil"], a: 1 },
-            { q: "أنهي كلمة مش من أدوات المدرسة؟", o: ["pencil", "bag", "apple", "book"], a: 2 }
-          ],
-          speak: [
-            { text: "This is my English book.", ar: "ده كتاب الإنجليزي بتاعي." },
-            { text: "classroom", ar: "فصل" }
-          ]
-        },
-        {
-          id: "k3-2",
-          title: "أفعال كل يوم",
-          goal: "يستخدم 8 أفعال في جمل بسيطة",
-          minutes: 8,
-          words: [
-            { w: "run", ar: "يجري", ex: "I run in the playground.", exAr: "أنا بجري في الملعب." },
-            { w: "jump", ar: "ينط", ex: "The cat can jump high.", exAr: "القطة تقدر تنط عالي." },
-            { w: "swim", ar: "يعوم", ex: "I swim in the sea.", exAr: "أنا بعوم في البحر." },
-            { w: "eat", ar: "ياكل", ex: "We eat lunch at school.", exAr: "إحنا بناكل الغدا في المدرسة." },
-            { w: "sleep", ar: "ينام", ex: "My baby brother sleeps early.", exAr: "أخويا الصغير بينام بدري." },
-            { w: "play", ar: "يلعب", ex: "I play football with my friends.", exAr: "بلعب كورة مع أصحابي." },
-            { w: "read", ar: "يقرأ", ex: "I read a story every night.", exAr: "بقرأ قصة كل ليلة." },
-            { w: "write", ar: "يكتب", ex: "Write your name here.", exAr: "اكتب اسمك هنا." }
-          ],
-          quiz: [
-            { q: "swim معناها إيه؟", o: ["يعوم", "يجري", "ينام", "ياكل"], a: 0 },
-            { q: "أكمل: I … a story every night.", o: ["run", "read", "swim", "jump"], a: 1 },
-            { q: "The cat can jump high. معناها إيه؟", o: ["القطة تقدر تنط عالي.", "القطة نايمة.", "القطة بتعوم.", "القطة بتقرأ."], a: 0 },
-            { q: "فعل بنعمله في البحر؟", o: ["write", "swim", "read", "sleep"], a: 1 },
-            { q: "أكمل: Write your … here.", o: ["name", "swim", "jump", "play"], a: 0 },
-            { q: "أنهي فعل معناه ينام؟", o: ["eat", "sleep", "play", "run"], a: 1 }
-          ],
-          speak: [
-            { text: "I play football with my friends.", ar: "بلعب كورة مع أصحابي." },
-            { text: "read", ar: "يقرأ" }
-          ]
-        }
-      ]
-    },
-    {
-      id: "k-l4",
-      title: "Grade 3 · قراءة وقواعد",
-      note: "قطعة قراءة قصيرة + قاعدة بسيطة",
-      lessons: [
-        {
-          id: "k4-1",
-          title: "يومي في المدرسة",
-          goal: "يقرأ قطعة 60 كلمة ويفهمها، ويستخدم المضارع البسيط مع he/she",
-          minutes: 12,
-          words: [
-            { w: "morning", ar: "الصبح", ex: "I wake up at seven in the morning.", exAr: "بصحى الساعة سبعة الصبح." },
-            { w: "breakfast", ar: "فطار", ex: "I have breakfast with my family.", exAr: "بفطر مع عيلتي." },
-            { w: "bus", ar: "أتوبيس", ex: "The school bus comes at eight.", exAr: "أتوبيس المدرسة بيجي الساعة تمانية." },
-            { w: "lesson", ar: "حصة", ex: "Our first lesson is English.", exAr: "أول حصة عندنا إنجليزي." },
-            { w: "homework", ar: "واجب", ex: "I do my homework after school.", exAr: "بعمل الواجب بعد المدرسة." },
-            { w: "evening", ar: "بالليل (المسا)", ex: "In the evening I read a story.", exAr: "بالليل بقرأ قصة." },
-            { w: "dinner", ar: "عشا", ex: "We have dinner at eight.", exAr: "بنتعشى الساعة تمانية." },
-            { w: "bedtime", ar: "ميعاد النوم", ex: "My bedtime is nine o'clock.", exAr: "ميعاد نومي الساعة تسعة." }
-          ],
-          read: {
-            title: "My School Day",
-            text: "My name is Ivan. I am in Grade 3. I wake up at seven in the morning and I have breakfast with my family. At eight, the school bus comes. My first lesson is English, and my teacher is very kind. At school I read, write and play with my friends. After school I go home and do my homework. In the evening I read a story with my brother. We have dinner at eight, and my bedtime is nine o'clock. I like my school day.",
-            q: [
-              { q: "Ivan في أنهي صف؟", o: ["Grade 1", "Grade 2", "Grade 3", "KG2"], a: 2 },
-              { q: "أول حصة عنده إيه؟", o: ["Maths", "English", "Science", "Arabic"], a: 1 },
-              { q: "بعد المدرسة بيعمل إيه؟", o: ["بيعمل الواجب", "بينام", "بيتعشى", "بيروح الملعب"], a: 0 }
+          dialogue: {
+            title: "My family photo",
+            lines: [
+              { who: "Lina", text: "This is my family.", ar: "دي عيلتي." },
+              { who: "Sara", text: "Who is this?", ar: "ده مين؟" },
+              { who: "Lina", text: "This is my father, and this is my mother.", ar: "ده بابا، ودي ماما." },
+              { who: "Sara", text: "How many brothers do you have?", ar: "عندك كام أخ؟" },
+              { who: "Lina", text: "I have one brother and two sisters.", ar: "عندي أخ واحد وأختين." }
             ]
           },
           quiz: [
-            { q: "أكمل: He … his homework after school.", o: ["do", "does", "doing", "did"], a: 1, why: "مع he/she/it بنزود s: he does." },
-            { q: "homework معناها إيه؟", o: ["حصة", "واجب", "فطار", "عشا"], a: 1 },
-            { q: "أكمل: I have breakfast … the morning.", o: ["at", "in", "on", "to"], a: 1, why: "بنقول in the morning / in the evening." },
-            { q: "الـ bedtime معناه إيه؟", o: ["ميعاد النوم", "وقت الفطار", "وقت اللعب", "وقت الواجب"], a: 0 },
-            { q: "أكمل: My teacher … very kind.", o: ["are", "am", "is", "be"], a: 2 },
-            { q: "أنهي كلمة معناها أتوبيس؟", o: ["bus", "bag", "book", "board"], a: 0 }
+            { q: "أكمل: This is my … (بابا)", o: ["father", "mother", "sister", "family"], a: 0 },
+            { q: "How many … do you have?", o: ["brothers", "brother", "a brother", "the brother"], a: 0 },
+            { q: "I have two …", o: ["sisters", "sister", "a sister", "the sister"], a: 0 },
+            { q: "parents معناها إيه؟", o: ["الأب والأم", "الجد والجدة", "الأخ والأخت", "العيلة كلها"], a: 0 },
+            { q: "مين اللي بتحكي القصص في الدرس؟", o: ["grandmother", "brother", "father", "sister"], a: 0 },
+            { q: "أكمل: I … my family.", o: ["love", "have", "am", "is"], a: 0 }
           ],
           speak: [
-            { text: "I wake up at seven in the morning.", ar: "بصحى الساعة سبعة الصبح." },
-            { text: "homework", ar: "واجب" }
+            { text: "This is my father and this is my mother.", ar: "ده بابا ودي ماما." },
+            { text: "I have one brother and two sisters.", ar: "عندي أخ واحد وأختين." }
           ]
         },
         {
-          id: "k4-2",
-          title: "في السوق",
-          goal: "يقرأ قطعة عن السوق، ويعرف الجمع بـ s و es",
-          minutes: 12,
+          id: "g1-4",
+          title: "Numbers, toys and colours",
+          goal: "مراجعة الأرقام من ١ لـ ٥ مع اللعب والألوان",
+          minutes: 10,
+          phonics: { sound: "b و d (اللي بيتلخبطوا)", words: ["ball", "bag", "dog", "doll"] },
           words: [
-            { w: "market", ar: "سوق", ex: "We go to the market on Friday.", exAr: "بنروح السوق يوم الجمعة." },
-            { w: "buy", ar: "يشتري", ex: "I buy fruit for my mother.", exAr: "بشتري فاكهة لماما." },
-            { w: "sell", ar: "يبيع", ex: "They sell fresh bread.", exAr: "هم بيبيعوا عيش طازة." },
-            { w: "money", ar: "فلوس", ex: "I have ten pounds in my pocket.", exAr: "معايا عشرة جنيه في جيبي." },
-            { w: "cheap", ar: "رخيص", ex: "The bananas are cheap today.", exAr: "الموز رخيص النهاردة." },
-            { w: "expensive", ar: "غالي", ex: "That bag is very expensive.", exAr: "الشنطة دي غالية جدًا." },
-            { w: "fruit", ar: "فاكهة", ex: "I like fruit more than sweets.", exAr: "بحب الفاكهة أكتر من الحلويات." },
-            { w: "vegetables", ar: "خضار", ex: "My mother cooks vegetables every day.", exAr: "ماما بتطبخ خضار كل يوم." }
+            { w: "one", ar: "واحد", ex: "I have one ball.", exAr: "عندي كورة واحدة." },
+            { w: "two", ar: "اتنين", ex: "I have two dolls.", exAr: "عندي عروستين." },
+            { w: "three", ar: "تلاتة", ex: "There are three cars.", exAr: "فيه تلات عربيات." },
+            { w: "four", ar: "أربعة", ex: "Four boys are playing.", exAr: "أربع أولاد بيلعبوا." },
+            { w: "five", ar: "خمسة", ex: "I have five fingers.", exAr: "عندي خمس صوابع." },
+            { w: "ball", ar: "كورة", ex: "The ball is red.", exAr: "الكورة حمراء." },
+            { w: "doll", ar: "عروسة", ex: "My doll is small.", exAr: "عروستي صغيرة." },
+            { w: "toy", ar: "لعبة", ex: "This is my favourite toy.", exAr: "دي لعبتي المفضلة." }
           ],
-          read: {
-            title: "At the Market",
-            text: "On Friday morning my father and I go to the market near our house. The market is big and busy. We buy fruit and vegetables for the week. The apples are cheap, but the grapes are expensive. My father pays with money from his pocket, and I carry the bags. I like the market because I see my friends there. We walk home and my mother cooks a big lunch.",
-            q: [
-              { q: "بيروحوا السوق إمتى؟", o: ["Friday morning", "Sunday evening", "Monday", "Every day"], a: 0 },
-              { q: "إيه اللي رخيص في السوق؟", o: ["grapes", "apples", "bags", "lunch"], a: 1 },
-              { q: "مين اللي بيشيل الشنط؟", o: ["My mother", "My father", "Ivan", "His friend"], a: 2 }
+          dialogue: {
+            title: "At playtime",
+            lines: [
+              { who: "Omar", text: "How many balls do you have?", ar: "عندك كام كورة؟" },
+              { who: "Mariam", text: "I have three balls. They are red.", ar: "عندي تلات كور. لونهم أحمر." },
+              { who: "Omar", text: "And what's this?", ar: "وده إيه؟" },
+              { who: "Mariam", text: "It is my doll. It is a toy.", ar: "دي عروستي. دي لعبة." }
             ]
           },
           quiz: [
-            { q: "جمع كلمة apple؟", o: ["apples", "applees", "applies", "apple"], a: 0 },
-            { q: "جمع كلمة box؟", o: ["boxs", "boxes", "boxies", "box"], a: 1, why: "الكلمات اللي بتخلص بـ x/s/ch/sh بنزود es." },
-            { q: "expensive معناها إيه؟", o: ["رخيص", "غالي", "جديد", "كبير"], a: 1 },
-            { q: "أكمل: They … fresh bread.", o: ["sell", "sells", "selling", "sold"], a: 0, why: "مع they بنستخدم الفعل بدون s." },
-            { q: "vegetables معناها إيه؟", o: ["فاكهة", "خضار", "فلوس", "عيش"], a: 1 },
-            { q: "عكس cheap إيه؟", o: ["small", "expensive", "busy", "fresh"], a: 1 }
+            { q: "أكمل: There are … cars. (٣)", o: ["three", "two", "four", "five"], a: 0 },
+            { q: "How many fingers? ", o: ["five", "four", "three", "two"], a: 0 },
+            { q: "doll معناها إيه؟", o: ["عروسة", "كورة", "لعبة", "شنطة"], a: 0 },
+            { q: "أكمل: I have … ball. (١)", o: ["one", "two", "three", "five"], a: 0 },
+            { q: "أنهي كلمة بتبدأ بحرف d؟", o: ["doll", "ball", "bag", "boy"], a: 0 },
+            { q: "toy معناها إيه؟", o: ["لعبة", "عربية", "كتاب", "شنطة"], a: 0 }
           ],
           speak: [
-            { text: "The apples are cheap, but the grapes are expensive.", ar: "التفاح رخيص، بس العنب غالي." },
-            { text: "market", ar: "سوق" }
+            { text: "I have three balls and two dolls.", ar: "عندي تلات كور وعروستين." },
+            { text: "How many balls do you have?", ar: "عندك كام كورة؟" }
           ]
         }
       ]

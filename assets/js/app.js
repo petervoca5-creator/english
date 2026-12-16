@@ -578,10 +578,10 @@
     var lines = d.lines.map(function (ln, i) {
       var a = i % 2 === 1;
       return '<div class="dlg-line' + (a ? " b" : "") + '">' +
-        '<span class="dlg-who">' + esc(ln.who) + '</span>' +
-        '<span class="dlg-txt" dir="ltr">' + esc(ln.text) + '</span>' +
-        '<button class="dlg-play" data-act="dlg-line" data-i="' + i + '" aria-label="اسمع">' + ic('speaker') + '</button>' +
-        (ln.ar ? '<span class="dlg-ar">' + esc(ln.ar) + '</span>' : '') +
+        '<div class="dlg-top"><span class="dlg-who">' + esc(ln.who) + '</span>' +
+        '<button class="dlg-play" data-act="dlg-line" data-i="' + i + '" aria-label="اسمع">' + ic('speaker') + '</button></div>' +
+        '<div class="dlg-txt" dir="ltr">' + esc(ln.text) + '</div>' +
+        (ln.ar ? '<div class="dlg-ar">' + esc(ln.ar) + '</div>' : '') +
         '</div>';
     }).join("");
     return '<section class="card dlg-card">' +
