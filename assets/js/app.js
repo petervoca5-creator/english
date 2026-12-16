@@ -458,6 +458,7 @@
     tools.push({ act: "open-exam", label: "امتحان المستوى", sub: (t.levels || []).length + " مستوى", icon: "chart" });
     tools.push({ act: "open-deck", label: "بطاقات الكلمات", sub: deckWords().length + " كلمة", icon: "cards" });
     tools.push({ act: "open-dict", label: "الإملاء", sub: dictationPool().length + " جملة", icon: "type" });
+    if (writingList().length) tools.push({ act: "open-write", label: "تدريب الكتابة", sub: writingList().length + " مهمة", icon: "type" });
 
     var chips = Object.keys(window.TRACKS).map(function (id) {
       var tt = window.TRACKS[id];
@@ -1130,6 +1131,53 @@
     }
     return out;
   }
+  /* ---------------- writing practice ---------------- */
+  function writingList() {
+    var p = activeProfile();
+    if (!p) return [];
+    return (window.WRITING && window.WRITING[p.trackId]) || [];
+  }
+  function drafts() { var g = prog(); if (!g.drafts) g.drafts = {}; return g.drafts; }
+  function screenWrite() {
+    var list = writingList();
+    if (!list.length) { toast("مفيش تدريبات كتابة للمسار ده."); return; }
+    var rows = list.map(function (w) {
+      var d = drafts()[w.id];
+      return '<button class="lesson" data-act="open-write-task" data-id="' + w.id + '">' +
+        '<span class="mark">' + ic('type') + '</span>' +
+        '<span class="ltxt"><b>' + esc(w.title) + '</b><small>' + esc(w.promptAr.slice(0, 52)) + '</small></span>' +
+        (d ? '<span class="score good">محفوظة</span>' : '') + '</button>';
+    }).join("");
+    app.innerHTML = '<div class="wrap run-wrap">' + runnerHead("تدريب الكتابة", "", "exit-quiz") +
+      '<main class="main"><section class="level"><div class="lvl-head"><h3>اكتب، وبعدين قارن</h3>' +
+      '<p>كل مهمة ليها إجابة نموذجية ونقط مراجعة. اكتب مسودتك الأول، وبعدين قارن.</p></div>' +
+      rows + '</section></main></div>';
+    window.scrollTo(0, 0);
+  }
+  function screenWriteTask(id) {
+    var w = writingList().filter(function (x) { return x.id === id; })[0];
+    if (!w) { ui.screen = "write"; render(); return; }
+    var d = drafts()[id];
+    var val = (ui.WD && ui.WD.id === id) ? ui.WD.val : (d && d.text) || "";
+    var words = val.trim() ? val.trim().split(/\s+/).length : 0;
+    var showModel = ui.WD && ui.WD.id === id && ui.WD.model;
+    var tips = (w.tips || []).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join("");
+    app.innerHTML = '<div class="wrap run-wrap">' + runnerHead(w.title, "كتابة", "exit-quiz") +
+      '<main class="main"><section class="card">' +
+      '<h3 class="q">' + esc(w.promptAr) + '</h3>' +
+      '<p class="task-en" dir="ltr">' + esc(w.task) + '</p>' +
+      '<textarea id="wtext" class="write-area" dir="ltr" spellcheck="false" placeholder="Write here…">' + esc(val) + '</textarea>' +
+      '<div class="write-meta"><span>' + words + ' كلمة</span><span>المطلوب ' + w.minWords + ' على الأقل</span></div>' +
+      '<button class="btn primary wide" data-act="write-save">حفظ المسودة</button>' +
+      '<button class="btn ghost wide" data-act="write-model">' + (showModel ? "اخفي الإجابة النموذجية" : "شوف الإجابة النموذجية") + '</button>' +
+      (showModel ? '<div class="model-box"><h4>إجابة نموذجية</h4><div class="model-en" dir="ltr">' + esc(w.model).replace(/\n/g, "<br>") + '</div>' +
+        (tips ? '<h4>نقط تراجع</h4><ul class="guide-list">' + tips + '</ul>' : '') + '</div>' : '') +
+      '</section></main></div>';
+    window.scrollTo(0, 0);
+    var ta = $("#wtext");
+    if (ta) { ta.addEventListener("input", function () { ui.WD = { id: id, val: ta.value, model: showModel }; var m = document.querySelector(".write-meta span"); if (m) m.textContent = (ta.value.trim() ? ta.value.trim().split(/\s+/).length : 0) + " كلمة"; }); }
+  }
+
   /* ---------------- dictation ---------------- */
   function dictationPool(levelId) {
     var t = track(), out = [], seen = {};
@@ -1610,6 +1658,8 @@
       case "deck-run": renderDeck(); break;
       case "dict": screenDict(); break;
       case "dict-run": renderDict(); break;
+      case "write": screenWrite(); break;
+      case "write-task": screenWriteTask(ui.writeId); break;
       default: ui.screen = "home"; screenHome();
     }
   }
@@ -1630,6 +1680,18 @@
     if (act === "open-placement") { ui.screen = "placement"; render(); return; }
     if (act === "open-exam") { ui.screen = "exam"; render(); return; }
     if (act === "start-exam") { startExam(b.getAttribute("data-id")); return; }
+    if (act === "open-write") { ui.WD = null; ui.screen = "write"; render(); return; }
+    if (act === "open-write-task") { ui.WD = null; ui.writeId = b.getAttribute("data-id"); ui.screen = "write-task"; render(); return; }
+    if (act === "write-save") {
+      var wt = $("#wtext");
+      drafts()[ui.writeId] = { text: wt ? wt.value : "", at: dayKey() };
+      save(); toast("المسودة اتحفظت."); return;
+    }
+    if (act === "write-model") {
+      var wt2 = $("#wtext");
+      ui.WD = { id: ui.writeId, val: wt2 ? wt2.value : "", model: !(ui.WD && ui.WD.model) };
+      render(); return;
+    }
     if (act === "open-dict") { ui.screen = "dict"; render(); return; }
     if (act === "start-dict") { startDict(b.getAttribute("data-id")); return; }
     if (act === "dict-play") { speak(ui.DT.items[ui.DT.idx].text); return; }
