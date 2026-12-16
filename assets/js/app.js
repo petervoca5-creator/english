@@ -236,6 +236,7 @@
   /* ---------------- inline icons ---------------- */
   var ICONS = {
     cards: '<rect x="3" y="6" width="13" height="15" rx="2.5"/><path d="M8 3h9a2 2 0 0 1 2 2v11"/>',
+    type: '<path d="M4 7V5h16v2"/><line x1="12" y1="5" x2="12" y2="19"/><line x1="9" y1="19" x2="15" y2="19"/>',
     book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
     repeat: '<polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>',
     chart: '<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>',
@@ -456,6 +457,7 @@
     if (t.id !== "kids") tools.push({ act: "open-placement", label: "اختبار تحديد المستوى", sub: "٢٤ سؤال", icon: "chart" });
     tools.push({ act: "open-exam", label: "امتحان المستوى", sub: (t.levels || []).length + " مستوى", icon: "chart" });
     tools.push({ act: "open-deck", label: "بطاقات الكلمات", sub: deckWords().length + " كلمة", icon: "cards" });
+    tools.push({ act: "open-dict", label: "الإملاء", sub: dictationPool().length + " جملة", icon: "type" });
 
     var chips = Object.keys(window.TRACKS).map(function (id) {
       var tt = window.TRACKS[id];
@@ -1128,6 +1130,99 @@
     }
     return out;
   }
+  /* ---------------- dictation ---------------- */
+  function dictationPool(levelId) {
+    var t = track(), out = [], seen = {};
+    function add(txt, ar) {
+      if (!txt || seen[txt] || !AUDIO[txt]) return;
+      var words = txt.trim().split(/\s+/);
+      if (words.length < 3 || words.length > 9) return;
+      seen[txt] = 1;
+      out.push({ text: txt, ar: ar || "" });
+    }
+    (t.levels || []).forEach(function (lv) {
+      if (levelId && lv.id !== levelId) return;
+      (lv.lessons || []).forEach(function (ls) {
+        var arr = function (x) { return Object.prototype.toString.call(x) === "[object Array]" ? x : []; };
+        arr(ls.words).forEach(function (w) { add(w.ex, w.exAr); });
+        if (ls.dialogue) arr(ls.dialogue.lines).forEach(function (ln) { add(ln.text, ln.ar); });
+        arr(ls.read).forEach(function (r) { add(r.text, r.ar); });
+      });
+    });
+    return out;
+  }
+  function screenDict() {
+    var t = track();
+    if (!t) { ui.screen = "home"; render(); return; }
+    var rows = '<button class="lesson" data-act="start-dict" data-id=""><span class="mark">' + ic('type') + '</span>' +
+      '<span class="ltxt"><b>من كل المسار</b><small>' + dictationPool().length + ' جملة</small></span></button>' +
+      (t.levels || []).map(function (lv) {
+        return '<button class="lesson" data-act="start-dict" data-id="' + lv.id + '"><span class="mark">' + ic('type') + '</span>' +
+          '<span class="ltxt"><b>' + esc(lv.title) + '</b><small>' + dictationPool(lv.id).length + ' جملة</small></span></button>';
+      }).join("");
+    app.innerHTML = '<div class="wrap run-wrap">' + runnerHead("الإملاء", esc(t.short || t.name), "exit-quiz") +
+      '<main class="main"><section class="level"><div class="lvl-head"><h3>اسمع واكتب</h3>' +
+      '<p>هتسمع جملة من محتوى المسار، تكتبها زي ما سمعتها، وبعدها نشوف الفرق كلمة بكلمة.</p></div>' +
+      rows + '</section></main></div>';
+    window.scrollTo(0, 0);
+  }
+  function startDict(levelId) {
+    var pool = shuffle(dictationPool(levelId)).slice(0, 5);
+    if (!pool.length) { toast("مفيش جمل بصوت في الجزء ده."); return; }
+    ui.DT = { items: pool, idx: 0, val: "", res: null, right: 0, total: 0 };
+    ui.screen = "dict-run";
+    render();
+    setTimeout(function () { speak(pool[0].text); }, 350);
+  }
+  function normWord(w) { return String(w || "").toLowerCase().replace(/[^a-z0-9']/g, ""); }
+  function dictCheck() {
+    var DT = ui.DT, it = DT.items[DT.idx];
+    var want = it.text.trim().split(/\s+/), got = DT.val.trim().split(/\s+/).filter(Boolean);
+    var rows = want.map(function (w, i) {
+      var ok = normWord(got[i]) === normWord(w);
+      return { w: w, ok: ok, got: got[i] || "" };
+    });
+    var extra = got.slice(want.length);
+    var right = rows.filter(function (r) { return r.ok; }).length;
+    DT.res = { rows: rows, extra: extra, right: right, of: want.length };
+    DT.right += right; DT.total += want.length;
+    render();
+  }
+  function renderDict() {
+    var DT = ui.DT;
+    if (!DT) { ui.screen = "home"; render(); return; }
+    if (DT.idx >= DT.items.length) {
+      var pct = DT.total ? Math.round((DT.right / DT.total) * 100) : 0;
+      app.innerHTML = '<div class="wrap run-wrap">' + runnerHead("خلصت الإملاء", "", "exit-quiz") +
+        '<main class="main"><section class="card done-card"><div class="big-score">' + pct + '%</div>' +
+        '<p class="done-msg">' + DT.right + ' كلمة صح من ' + DT.total + '</p>' +
+        '<button class="btn primary wide" data-act="open-dict">جولة تانية</button></section></main></div>';
+      window.scrollTo(0, 0); return;
+    }
+    var it = DT.items[DT.idx];
+    var diff = "";
+    if (DT.res) {
+      diff = '<div class="dict-diff" dir="ltr">' + DT.res.rows.map(function (r) {
+        return '<span class="dw' + (r.ok ? " ok" : " no") + '">' + esc(r.w) + '</span>';
+      }).join(" ") + (DT.res.extra.length ? ' <span class="dw extra">' + esc(DT.res.extra.join(" ")) + '</span>' : "") + '</div>' +
+        '<p class="small muted">' + (DT.res.right === DT.res.of ? "كله صح." : "الكلمات الملوّنة بالأحمر محتاجة تركيز.") + '</p>' +
+        (it.ar ? '<p class="dict-ar">' + esc(it.ar) + '</p>' : "") +
+        '<button class="btn primary wide" data-act="dict-next">' + (DT.idx === DT.items.length - 1 ? "خلصت" : "اللي بعدها") + '</button>';
+    } else {
+      diff = '<input id="dict-in" class="deck-in" dir="ltr" autocapitalize="off" autocorrect="off" spellcheck="false" value="' + esc(DT.val) + '" placeholder="اكتب الجملة هنا">' +
+        '<button class="btn primary wide" data-act="dict-check">تحقق</button>' +
+        '<button class="btn ghost wide" data-act="dict-skip">مش سامعها، وريني الجملة</button>';
+    }
+    app.innerHTML = '<div class="wrap run-wrap">' + runnerHead("الإملاء", (DT.idx + 1) + " من " + DT.items.length, "exit-quiz") +
+      '<main class="main"><section class="card">' +
+      '<button class="big-say" data-act="dict-play">' + ic('speaker', 'lg') + '<b>اسمع الجملة</b></button>' +
+      '<button class="btn ghost wide" data-act="dict-play-slow">اسمعها أبطأ</button>' +
+      diff + '</section></main></div>';
+    window.scrollTo(0, 0);
+    var inp = $("#dict-in");
+    if (inp) { inp.focus(); }
+  }
+
   /* ---------------- flashcards deck ---------------- */
   function deckWords(levelId) {
     var t = track(), out = [], seen = {};
@@ -1513,6 +1608,8 @@
       case "exam": screenExam(); break;
       case "deck": screenDeck(); break;
       case "deck-run": renderDeck(); break;
+      case "dict": screenDict(); break;
+      case "dict-run": renderDict(); break;
       default: ui.screen = "home"; screenHome();
     }
   }
@@ -1533,6 +1630,13 @@
     if (act === "open-placement") { ui.screen = "placement"; render(); return; }
     if (act === "open-exam") { ui.screen = "exam"; render(); return; }
     if (act === "start-exam") { startExam(b.getAttribute("data-id")); return; }
+    if (act === "open-dict") { ui.screen = "dict"; render(); return; }
+    if (act === "start-dict") { startDict(b.getAttribute("data-id")); return; }
+    if (act === "dict-play") { speak(ui.DT.items[ui.DT.idx].text); return; }
+    if (act === "dict-play-slow") { speak(ui.DT.items[ui.DT.idx].text, true); return; }
+    if (act === "dict-check") { var di = $("#dict-in"); ui.DT.val = di ? di.value : ""; dictCheck(); return; }
+    if (act === "dict-skip") { ui.DT.val = ""; dictCheck(); return; }
+    if (act === "dict-next") { ui.DT.idx++; ui.DT.val = ""; ui.DT.res = null; render(); if (ui.DT.idx < ui.DT.items.length) setTimeout(function () { speak(ui.DT.items[ui.DT.idx].text); }, 300); return; }
     if (act === "open-deck") { ui.screen = "deck"; render(); return; }
     if (act === "start-deck") { startDeck(b.getAttribute("data-id")); return; }
     if (act === "deck-flip") { ui.D.shown = true; ui.D.typed = false; render(); return; }

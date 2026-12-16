@@ -356,3 +356,9 @@ input:focus,select:focus{outline:2px solid #c7dbff;border-color:#93b4f8}
 .deck-card .ex-line{font-size:14px;color:#334155;margin-top:8px;unicode-bidi:isolate;text-align:center}
 .deck-card .ex-ar{font-size:13px;color:var(--muted);margin-top:4px}
 .deck-in{width:100%;font-size:20px;text-align:center;padding:14px;border:1.5px solid var(--line);border-radius:14px;margin:10px 0 12px;unicode-bidi:isolate}
+.dict-diff{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;font-size:15px;line-height:1.9;unicode-bidi:isolate;text-align:left}
+.dict-diff .dw{margin-right:6px}
+.dict-diff .dw.ok{color:#0f7b4f}
+.dict-diff .dw.no{color:#b42318;text-decoration:underline dotted}
+.dict-diff .dw.extra{color:#9aa4b8;text-decoration:line-through}
+.dict-ar{font-size:13px;color:var(--muted);margin:4px 0 10px;text-align:right}
