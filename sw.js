@@ -1,5 +1,5 @@
 /* Voca English — offline shell */
-var CACHE = "voca-english-v10";
+var CACHE = "voca-english-v12";
 var ASSETS = [
   "./",
   "index.html",
@@ -14,9 +14,9 @@ var ASSETS = [
   "assets/js/content-general.js",
   "assets/js/app.js",
   "assets/audio/index.json",
-  "assets/fonts/cairo-400-arabic.woff2",
-  "assets/fonts/cairo-400-latin.woff2",
-  "assets/fonts/cairo-400-latin-ext.woff2",
+  "assets/fonts/rubik-arabic.woff2",
+  "assets/fonts/rubik-latin.woff2",
+  "assets/fonts/rubik-latin-ext.woff2",
   "icons/icon-192.png",
   "icons/icon-512.png",
   "icons/icon-180.png",

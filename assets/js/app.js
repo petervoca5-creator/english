@@ -45,10 +45,22 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
+  var RE_AR = /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/;
   function bidi(s) {
-    // keep the line exactly as authored; CSS (unicode-bidi: plaintext) gives each
-    // bullet its own direction so Arabic stays RTL and Latin runs stay LTR.
-    return esc(s);
+    // Arabic line with embedded English: keep every character, and isolate each
+    // Latin run so its punctuation and wrapping stay LTR inside the RTL line.
+    s = String(s == null ? "" : s);
+    var out = [], cur = "", curLat = false, i, ch;
+    function flush() { if (cur) { out.push([cur, curLat]); cur = ""; curLat = false; } }
+    for (i = 0; i < s.length; i++) {
+      ch = s.charAt(i);
+      if (RE_AR.test(ch)) { flush(); out.push([ch, false]); }
+      else { cur += ch; if (/[A-Za-z]/.test(ch)) curLat = true; }
+    }
+    flush();
+    return out.map(function (p) {
+      return p[1] ? '<bdi dir="ltr">' + esc(p[0]) + '</bdi>' : esc(p[0]);
+    }).join("");
   }
   function dayKey(d) {
     d = d || new Date();
@@ -775,7 +787,7 @@
       '<div class="opts">' + opts + '</div>' +
       (answered ? '<div class="feedback ' + (it.chosen === q.a ? "ok" : "no") + '">' +
         (it.chosen === q.a ? "صح" : "الإجابة الصح: " + esc(q.o[q.a])) +
-        (q.why ? '<span class="why">' + esc(q.why) + '</span>' : '') + '</div>' +
+        (q.why ? '<span class="why">' + bidi(q.why) + '</span>' : '') + '</div>' +
         '<button class="btn primary wide" data-act="quiz-next">' + (S.quizIdx === S.quiz.length - 1 ? "خلّص الدرس" : "السؤال اللي بعده") + '</button>' : '') +
       '</section>';
   }
@@ -981,7 +993,7 @@
       '<div class="opts">' + opts + '</div>' +
       (answered ? '<div class="feedback ' + (Q.chosen === it.a ? "ok" : "no") + '">' +
         (Q.chosen === it.a ? "صح" : "الصح: " + esc(it.o[it.a])) +
-        (it.why ? '<span class="why" dir="auto">' + esc(it.why) + '</span>' : '') + '</div>' +
+        (it.why ? '<span class="why">' + bidi(it.why) + '</span>' : '') + '</div>' +
         '<button class="btn primary wide" data-act="q-next">' + (Q.idx === Q.items.length - 1 ? "خلصت" : "التالي") + '</button>' : '') +
       '</section></main></div>';
     window.scrollTo(0, 0);
