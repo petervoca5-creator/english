@@ -1353,7 +1353,8 @@
         '</div>' +
         (D.shown
           ? '<button class="btn primary wide" data-act="deck-known">أعرفها</button>' +
-            '<button class="btn ghost wide" data-act="deck-again">لسه محتاجها</button>'
+            '<button class="btn ghost wide" data-act="deck-again">لسه محتاجها</button>' +
+            '<button class="btn ghost wide" data-act="deck-type">اختبر نفسك بالكتابة</button>'
           : '<button class="btn primary wide" data-act="deck-flip">اقلب البطاقة</button>' +
             '<button class="btn ghost wide" data-act="deck-type">اختبر نفسك بالكتابة</button>');
     } else {
@@ -1540,7 +1541,14 @@
     t.levels.forEach(function (x) { if (x.id === levelId) lv = x; });
     if (!lv || !lv.guide) { ui.screen = "home"; render(); return; }
     var g = lv.guide;
-    var points = (g.points || []).map(function (p) { return '<li>' + bidi(p) + '</li>'; }).join("");
+    var points = (g.points || []).map(function (p) {
+      if (Object.prototype.toString.call(p) === "[object Array]") {
+        return '<li dir="rtl">' + p.map(function (ln, i) {
+          return '<span class="ln' + (i ? ' en' : '') + '"' + (i ? ' dir="ltr"' : '') + '>' + esc(ln) + '</span>';
+        }).join("") + '</li>';
+      }
+      return '<li>' + bidi(p) + '</li>';
+    }).join("");
     var phrases = (g.phrases || []).map(function (p) {
       return '<div class="phrase"><span dir="ltr">' + esc(p.en) + '</span><small>' + esc(p.ar) + '</small>' +
         '<button class="dlg-play" data-act="say" data-text="' + esc(p.en) + '" aria-label="اسمع">' + ic('speaker') + '</button></div>';

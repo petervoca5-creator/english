@@ -15,10 +15,10 @@ window.TRACKS.kids = {
       guide: {
         title: "قواعد KG2 في سطرين",
         points: [
-          "I can + فعل: أقول إني أقدر أعمل حاجة. مثال: I can jump.",
-          "I play the + آلة: بعزف على آلة. مثال: I play the piano.",
-          "Where is …؟ للبحث عن حد، والرد: She is in the kitchen.",
-          "أفعال اليوم بالترتيب: get up، have breakfast، go to school، have dinner، go to bed."
+          ["أقول إني أقدر أعمل حاجة بفعل can.", "I can jump."],
+          ["بعزف على آلة بـ play the.", "I play the piano."],
+          ["للسؤال عن مكان حد، والرد بجملة كاملة.", "Where is Dina? She is in the kitchen."],
+          ["أفعال اليوم بالترتيب من الصبح للمساء.", "get up, have breakfast, go to school, have dinner, go to bed"]
         ],
         phrases: [
           { en: "I can jump.", ar: "أنا أقدر أنط." },
@@ -191,11 +191,11 @@ window.TRACKS.kids = {
       guide: {
         title: "قواعد Grade 1",
         points: [
-          "What's your name? والرد: My name is …",
-          "This is a … للقريب، و That is a … للبعيد.",
-          "The + حاجة + لون: The grass is green.",
-          "How many …؟ للسؤال عن العدد، والرد: There are four.",
-          "I have got … عندي حاجة. مثال: I have got two sisters."
+          ["للسؤال عن الاسم، والرد باسمك.", "What's your name? My name is Ali."],
+          ["This للقريب، و That للبعيد.", "This is a pen. That is a door."],
+          ["بنحط the قبل الحاجة، وبنقول لونها.", "The grass is green."],
+          ["للسؤال عن العدد، والرد بعدد.", "How many books? There are four."],
+          ["عندي حاجة، بنستخدم has got للملكية.", "I have got two sisters."]
         ],
         phrases: [
           { en: "What's your name?", ar: "اسمك إيه؟" },

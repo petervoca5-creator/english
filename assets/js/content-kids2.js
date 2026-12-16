@@ -11,11 +11,11 @@ window.TRACKS = window.TRACKS || {};
       guide: {
         title: "قواعد Grade 2",
         points: [
-          "This is … للقريب، That is … للبعيد.",
-          "It has got + عدد + حاجة: It has got four legs.",
-          "He / She للشخص، و It للحيوان أو الحاجة.",
-          "جمع الكلمات: بنزود s، والكلمات اللي بتخلص بـ ch أو sh بنزود es.",
-          "He is my uncle. She is my cousin. للتعريف بأفراد العيلة."
+          ["This للقريب، و That للبعيد.", "This is my bag. That is your bag."],
+          ["لوصف الحاجة بعددها.", "It has got four legs."],
+          ["He و She للشخص، و It للحيوان أو الحاجة.", "He is tall. It is small."],
+          ["الجمع: بنزود s، والكلمات اللي بتخلص بـ ch أو sh بنزود es.", "cats, boxes, brushes"],
+          ["للتعريف بأفراد العيلة.", "He is my uncle. She is my cousin."]
         ],
         phrases: [
           { en: "That is a desk.", ar: "ده مكتب (بعيد)." },
@@ -188,11 +188,11 @@ window.TRACKS = window.TRACKS || {};
       guide: {
         title: "قواعد Grade 3",
         points: [
-          "فعل to be: I am، you are، he/she/it is، we/they are.",
-          "المضارع البسيط: مع he/she/it بنزود s. He goes to school. She likes English.",
-          "السؤال بـ Do / Does: Do you like maths? Does he play football?",
-          "الجمع: بنزود s، والكلمات اللي بتخلص بـ x أو s أو ch أو sh بنزود es: boxes, buses.",
-          "الوقت: What time is it? It is eight o'clock."
+          ["فعل الكينونة بيتغير حسب الفاعل.", "I am. You are. He is. We are."],
+          ["في المضارع البسيط بنزود s مع هو وهي.", "He goes to school. She likes English."],
+          ["السؤال بيبدأ بـ Do أو Does.", "Do you like maths? Does he play football?"],
+          ["الجمع: بنزود s أو es حسب آخر الكلمة.", "boxes, buses, cats"],
+          ["للسؤال عن الوقت، والرد بالساعة.", "What time is it? It is eight o'clock."]
         ],
         phrases: [
           { en: "Nice to meet you.", ar: "تشرّفت بمعرفتك." },
