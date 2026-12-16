@@ -837,7 +837,7 @@
         '<div class="mini"><b>' + wkQ + '</b><small>سؤال</small></div>' +
         '<div class="mini"><b>' + (wkQ ? Math.round((wkC / wkQ) * 100) : 0) + '%</b><small>صح</small></div>' +
         '</div>' +
-        '<p class="small muted">آخر نشاط: ' + (lastActive() || "لسه مفيش") + '</p>' +
+        '<p class="small muted">آخر نشاط: ' + (lastActive() ? fmtDate(lastActive()) : "لسه مفيش") + '</p>' +
         (weak.length ? '<div class="weak-title">كلمات بيتلخبط فيها:</div>' + weak.map(function (w) {
           return '<div class="weak-row"><span dir="ltr">' + esc(w.item.w) + '</span><small>' + esc(w.item.ar) + '</small><b>×' + w.item.x + '</b></div>';
         }).join("") : '<p class="small muted">مفيش كلمات متكررة الغلط لحد الآن.</p>') +
