@@ -1066,7 +1066,17 @@
     var topic = null;
     grammarTopics().forEach(function (g) { if (g.id === id) topic = g; });
     if (!topic) { ui.screen = "grammar"; render(); return; }
-    var ar = (topic.ar || []).map(function (p) { return '<li>' + bidi(p) + '</li>'; }).join("");
+    var ar = (topic.ar || []).map(function (p) {
+      // A bullet with an English example renders as stacked block lines: the Arabic
+      // explanation first, then the example on its own LTR line, so no sentence is
+      // ever split or re-punctuated by the bidi algorithm.
+      if (Object.prototype.toString.call(p) === "[object Array]") {
+        return '<li dir="rtl">' + p.map(function (ln, i) {
+          return '<span class="ln' + (i ? ' en' : '') + '"' + (i ? ' dir="ltr"' : '') + '>' + esc(ln) + '</span>';
+        }).join("") + '</li>';
+      }
+      return '<li>' + bidi(p) + '</li>';
+    }).join("");
     var ex = (topic.examples || []).map(function (e) {
       return '<div class="phrase"><span dir="ltr">' + esc(e.en) + '</span><small>' + esc(e.ar) + '</small>' +
         '<button class="dlg-play" data-act="say" data-text="' + esc(e.en) + '" aria-label="اسمع">' + ic('speaker') + '</button></div>';

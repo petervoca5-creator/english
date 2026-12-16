@@ -6,10 +6,10 @@ window.GRAMMAR = {
       title: "فعل to be: am / is / are",
       short: "أساس كل جملة",
       ar: [
-        "I am، و he/she/it is، و you/we/they are.",
-        "بنستخدمه للتعريف بالنفس والوصف: I am a manager. She is busy.",
-        "في النفي بنزود not: I am not ready. He is not here.",
-        "في السؤال بنقدّم الفعل: Are you available?"
+        ["اختيار الفعل حسب الفاعل: am مع أنا، is مع هو وهي، are مع أنت وإحنا وهم."],
+        ["بنستخدمه للتعريف بالنفس والوصف.", "I am a manager. She is busy."],
+        ["في النفي بنحط not بعد الفعل.", "I am not ready. He is not here."],
+        ["في السؤال بنقدّم الفعل على الفاعل.", "Are you available?"]
       ],
       examples: [
         { en: "I am a marketing manager.", ar: "أنا مدير تسويق." },
@@ -30,10 +30,10 @@ window.GRAMMAR = {
       title: "المضارع البسيط والمستمر",
       short: "روتين مقابل دلوقتي",
       ar: [
-        "البسيط للعادة والروتين: I work every day. He works.",
-        "المستمر للحاجة اللي بتحصل دلوقتي: I am working now.",
-        "مع he/she/it بنزود s في البسيط.",
-        "كلمات بتفرّق: every day / usually = بسيط، و now / at the moment = مستمر."
+        ["المضارع البسيط للعادة والروتين اللي بيتكرر.", "I work every day. He works."],
+        ["المضارع المستمر للحاجة اللي بتحصل دلوقتي.", "I am working now."],
+        ["مع هو وهي بنزود s في آخر الفعل في المضارع البسيط."],
+        ["كلمات بتفرّق بينهم: every day و usually للبسيط، و now و at the moment للمستمر."]
       ],
       examples: [
         { en: "I usually answer emails before nine.", ar: "عادةً برد على الإيميلات قبل تسعة." },
@@ -54,10 +54,10 @@ window.GRAMMAR = {
       title: "الماضي البسيط",
       short: "yesterday, last week",
       ar: [
-        "الأفعال المنتظمة بنزود ed: work → worked.",
-        "الأفعال الشاذة بتتغير: go → went، buy → bought، see → saw.",
-        "النفي والسؤال بـ did، والفعل يرجع لأصله: I did not go. Did you see?",
-        "كلمات بتدل عليه: yesterday، last week، in 2020، two days ago."
+        ["الأفعال المنتظمة بنزود ed في آخرها.", "work → worked"],
+        ["الأفعال الشاذة بتتغير خالص ومش بتاخد ed.", "go → went، buy → bought، see → saw"],
+        ["النفي والسؤال بـ did، والفعل يرجع لصورته الأصلية.", "I did not go. Did you see?"],
+        ["كلمات بتدل عليه: yesterday و last week و two days ago."]
       ],
       examples: [
         { en: "I sent the report yesterday.", ar: "بعت التقرير امبارح." },
@@ -78,10 +78,10 @@ window.GRAMMAR = {
       title: "المضارع التام",
       short: "have/has + التصريف التالت",
       ar: [
-        "have/has + التصريف التالت: I have finished. She has sent it.",
-        "بيوصّل الماضي بالحاضر: حاجة حصلت وأثرها لسه موجود.",
-        "already = خلاص، just = لسه حالًا، yet = لسه (في النفي والسؤال).",
-        "since + نقطة وقت، و for + مدة: since 2021 / for three years."
+        ["بنستخدم have أو has مع التصريف التالت للفعل.", "I have finished. She has sent it."],
+        ["بيوصّل الماضي بالحاضر: حاجة حصلت وأثرها لسه موجود."],
+        ["already معناها خلاص، just معناها لسه حالًا، yet معناها لسه في النفي والسؤال."],
+        ["since مع نقطة وقت، و for مع مدة.", "since 2021 / for three years"]
       ],
       examples: [
         { en: "I have already sent the report.", ar: "أنا بعت التقرير خلاص." },
@@ -102,10 +102,10 @@ window.GRAMMAR = {
       title: "a / an / the",
       short: "أدوات التعريف",
       ar: [
-        "a قبل صوت ساكن: a book، a meeting.",
-        "an قبل صوت متحرك: an email، an hour (الـ h ساكنة).",
-        "the للحاجة المعروفة أو المحددة: the report I sent.",
-        "من غير أداة للجمع العام: We need new clients."
+        ["a قبل الكلمة اللي بتبدأ بصوت ساكن.", "a book، a meeting"],
+        ["an قبل الكلمة اللي بتبدأ بصوت متحرك.", "an email، an hour"],
+        ["the للحاجة المعروفة أو المحددة.", "the report I sent"],
+        ["من غير أداة للجمع العام.", "We need new clients."]
       ],
       examples: [
         { en: "I sent an email to the client.", ar: "بعت إيميل للعميل." },
@@ -126,10 +126,10 @@ window.GRAMMAR = {
       title: "حروف الجر للوقت والمكان",
       short: "in / on / at",
       ar: [
-        "at للوقت المحدد: at nine، at noon.",
-        "on لليوم والتاريخ: on Monday، on 5 May.",
-        "in للشهر والسنة والفترة: in March، in 2026، in the morning.",
-        "للمكان: in للداخل، on للسطح، at لنقطة محددة."
+        ["at للوقت المحدد بالساعة.", "at nine، at noon"],
+        ["on لليوم والتاريخ.", "on Monday، on 5 May"],
+        ["in للشهر والسنة والفترة.", "in March، in 2026، in the morning"],
+        ["للمكان: in للداخل، on للسطح، at لنقطة محددة."]
       ],
       examples: [
         { en: "The meeting is at nine on Monday.", ar: "الاجتماع الساعة تسعة يوم الاثنين." },
@@ -150,10 +150,10 @@ window.GRAMMAR = {
       title: "الأفعال المساعدة: can, must, should, have to",
       short: "القدرة والإلزام والنصيحة",
       ar: [
-        "can = يقدر، must = لازم، should = يُفضّل/نصيحة، have to = مضطر.",
-        "بعدهم الفعل بدون to (ما عدا have to).",
-        "النفي: can't، mustn't (ممنوع)، don't have to (مش لازم).",
-        "مفيش s مع he/she: He can swim، مش He cans."
+        ["can يقدر، must لازم، should نصيحة، have to إجبار من برّه."],
+        ["بعدهم الفعل بييجي على صورته الأصلية بدون to، ما عدا have to."],
+        ["النفي: mustn't ممنوع، و don't have to مش لازم."],
+        ["مفيش s في آخر الفعل مع هو وهي.", "He can swim — not He cans."]
       ],
       examples: [
         { en: "You should confirm the time by Tuesday.", ar: "لازم تأكد الميعاد قبل التلات." },
@@ -174,10 +174,10 @@ window.GRAMMAR = {
       title: "الشرط: if",
       short: "الشرط الأول والتاني",
       ar: [
-        "الشرط الأول (ممكن): If + مضارع، will + فعل. If it rains, we will stay.",
-        "الشرط التاني (خيالي): If + ماضي، would + فعل. If I had time, I would come.",
-        "مع الشرط التاني بنستخدم were مع كل الضمائر في الجملة الرسمية: If I were you.",
-        "مش بنستخدم will بعد if."
+        ["الشرط الأول لحاجة ممكن تحصل: شرط في المضارع ونتيجة بالمستقبل.", "If it rains, we will stay."],
+        ["الشرط التاني لحاجة خيالية: شرط في الماضي ونتيجة بـ would.", "If I had time, I would come."],
+        ["في الشرط التاني بنستخدم were مع كل الضمائر في الكلام الرسمي.", "If I were you..."],
+        ["مش بنستخدم will بعد أداة الشرط."]
       ],
       examples: [
         { en: "If the budget is approved, we will launch in March.", ar: "لو الميزانية اتوافقت، هنطلق في مارس." },
@@ -200,10 +200,10 @@ window.GRAMMAR = {
       title: "فعل to be: am / is / are",
       short: "أول قاعدة تحتاجها",
       ar: [
-        "I am، و he/she/it is، و you/we/they are.",
-        "بنستخدمه للتعريف والوصف: I am a student. She is happy.",
-        "النفي: am not / is not / are not.",
-        "السؤال: Are you ready?"
+        ["مع أنا بنستخدم am، ومع هو وهي is، ومع أنت وإحنا وهم are."],
+        ["بنستخدمه للتعريف والوصف.", "I am a student. She is happy."],
+        ["النفي بزيادة not بعد الفعل.", "I am not ready."],
+        ["السؤال بتقديم الفعل على الفاعل.", "Are you ready?"]
       ],
       examples: [
         { en: "I am a student.", ar: "أنا طالب." },
@@ -224,10 +224,10 @@ window.GRAMMAR = {
       title: "المضارع البسيط",
       short: "كل يوم، عادة",
       ar: [
-        "I/you/we/they + الفعل زي ما هو: I work.",
-        "he/she/it + الفعل + s: He works. She likes tea.",
-        "النفي: don't / doesn't + الفعل الأصلي.",
-        "السؤال: Do / Does + الفاعل + الفعل."
+        ["بنستخدمه للحاجات اللي بنعملها كل يوم.", "I work."],
+        ["مع هو وهي بنزود s في آخر الفعل.", "He works. She likes tea."],
+        ["النفي بـ don't أو doesn't، والفعل يرجع لأصله.", "He doesn't work."],
+        ["السؤال بـ Do أو Does.", "Do you work? Does he work?"]
       ],
       examples: [
         { en: "I drink coffee every morning.", ar: "بشرب قهوة كل صباح." },
@@ -248,10 +248,10 @@ window.GRAMMAR = {
       title: "الجمع: s و es",
       short: "أكتر من واحد",
       ar: [
-        "بنزود s في العادي: book → books.",
-        "الكلمات اللي بتخلص بـ s, sh, ch, x, o بنزود es: bus → buses، box → boxes.",
-        "لو الكلمة بتخلص بحرف ساكن + y، بنحوّل الـ y لـ ies: city → cities.",
-        "فيه جمع شاذ: man → men، child → children، foot → feet."
+        ["بنزود s في الحالة العادية.", "book → books"],
+        ["الكلمات اللي بتخلص بـ s أو sh أو ch أو x أو o بنزود es.", "bus → buses، box → boxes"],
+        ["لو الكلمة بتخلص بحرف ساكن وبعده y، بنحوّل الـ y لـ ies.", "city → cities"],
+        ["فيه جمع شاذ بيتغير خالص.", "man → men، child → children، foot → feet"]
       ],
       examples: [
         { en: "There are three boxes on the table.", ar: "فيه تلات صناديق على الترابيزة." },
@@ -272,10 +272,10 @@ window.GRAMMAR = {
       title: "There is / There are",
       short: "فيه / موجود",
       ar: [
-        "There is + مفرد: There is a book.",
-        "There are + جمع: There are two books.",
-        "النفي: There isn't / There aren't.",
-        "السؤال: Is there …? / Are there …?"
+        ["There is مع المفرد.", "There is a book."],
+        ["There are مع الجمع.", "There are two books."],
+        ["النفي بـ isn't أو aren't.", "There isn't a bank here."],
+        ["السؤال بتقديم الفعل.", "Is there a bank? Are there books?"]
       ],
       examples: [
         { en: "There is a market near my house.", ar: "فيه سوق قريب من بيتي." },
@@ -296,10 +296,10 @@ window.GRAMMAR = {
       title: "الماضي البسيط",
       short: "امبارح، الأسبوع اللي فات",
       ar: [
-        "الأفعال المنتظمة + ed: play → played.",
-        "الشاذة بتتغير: go → went، see → saw، eat → ate.",
-        "النفي: didn't + الفعل الأصلي.",
-        "السؤال: Did + الفاعل + الفعل الأصلي."
+        ["الأفعال المنتظمة بنزود ed.", "play → played"],
+        ["الأفعال الشاذة بتتغير خالص.", "go → went، see → saw، eat → ate"],
+        ["النفي بـ didn't والفعل يرجع لأصله.", "I didn't go."],
+        ["السؤال بـ Did.", "Did you see?"]
       ],
       examples: [
         { en: "I visited my family yesterday.", ar: "زرت عيلتي امبارح." },
@@ -320,10 +320,10 @@ window.GRAMMAR = {
       title: "المقارنة والتفضيل",
       short: "أكبر، أحسن",
       ar: [
-        "الصفة القصيرة + er + than: taller than.",
-        "الصفة الطويلة بنستخدم more: more expensive than.",
-        "التفضيل: the + est، أو the most: the tallest، the most expensive.",
-        "شاذ: good → better → the best، bad → worse → the worst."
+        ["الصفة القصيرة بنزود er وبعدها than.", "taller than"],
+        ["الصفة الطويلة بنستخدم قبلها more.", "more expensive than"],
+        ["التفضيل: the مع est، أو the most.", "the tallest، the most expensive"],
+        ["فيه صفات شاذة.", "good → better → the best، bad → worse → the worst"]
       ],
       examples: [
         { en: "This bag is cheaper than that one.", ar: "الشنطة دي أرخص من دي." },
@@ -346,10 +346,10 @@ window.GRAMMAR = {
       title: "am / is / are",
       short: "أنا، هو، هم",
       ar: [
-        "I am، و he/she/it is، و we/they are.",
-        "بنقول: I am happy. She is my sister. They are friends.",
-        "النفي: I am not، She is not.",
-        "السؤال: Are you ready?"
+        ["مع أنا بنقول am، ومع هو وهي is، ومع إحنا وهم are."],
+        ["بنقول: أنا مبسوط، وهي أختي، وهم أصحابي.", "I am happy. She is my sister. They are friends."],
+        ["النفي بزيادة not.", "I am not ready."],
+        ["السؤال بتقديم الفعل.", "Are you ready?"]
       ],
       examples: [
         { en: "I am eight years old.", ar: "عندي تمان سنين." },
@@ -369,10 +369,10 @@ window.GRAMMAR = {
       title: "a و an",
       short: "قبل الأسماء",
       ar: [
-        "a قبل صوت ساكن: a book، a cat.",
-        "an قبل صوت متحرك (a, e, i, o, u): an apple، an egg.",
-        "بنستخدمها مع المفرد بس.",
-        "the للحاجة المعروفة: the sun، the board."
+        ["a قبل الكلمة اللي بتبدأ بصوت ساكن.", "a book، a cat"],
+        ["an قبل الكلمة اللي بتبدأ بصوت متحرك.", "an apple، an egg"],
+        ["بنستخدمهم مع المفرد بس."],
+        ["the للحاجة المعروفة.", "the sun، the board"]
       ],
       examples: [
         { en: "This is a book.", ar: "ده كتاب." },
@@ -392,10 +392,10 @@ window.GRAMMAR = {
       title: "المضارع البسيط: I play",
       short: "كل يوم",
       ar: [
-        "I / you / we / they + الفعل: I play.",
-        "he / she / it + الفعل + s: She plays.",
-        "بنستخدمه مع كل يوم وكل أسبوع.",
-        "أمثلة: I go to school. He goes to school."
+        ["مع أنا وأنت وإحنا وهم الفعل بييجي زي ما هو.", "I play."],
+        ["مع هو وهي بنزود s في آخر الفعل.", "She plays."],
+        ["بنستخدمه مع كل يوم وكل أسبوع.", "I go to school every day."],
+        ["جملة كاملة بالمضارع البسيط.", "I go to school. He goes to school."]
       ],
       examples: [
         { en: "I play football.", ar: "بلعب كورة." },
@@ -415,10 +415,10 @@ window.GRAMMAR = {
       title: "الجمع بـ s",
       short: "واحد وأكتر",
       ar: [
-        "بنزود s: cat → cats، book → books.",
-        "الكلمات اللي بتخلص بـ x أو s أو ch بنزود es: box → boxes.",
-        "فيه جمع شاذ: child → children.",
-        "بعد الجمع بنقول are: The cats are small."
+        ["بنزود s في آخر الكلمة.", "cat → cats، book → books"],
+        ["الكلمات اللي بتخلص بـ x أو s أو ch بنزود es.", "box → boxes"],
+        ["فيه جمع شاذ.", "child → children"],
+        ["بعد الجمع بنقول are.", "The cats are small."]
       ],
       examples: [
         { en: "I have two cats.", ar: "عندي قطتين." },
