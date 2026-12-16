@@ -704,7 +704,9 @@
         '</div>' +
         '<p class="small muted">الكلمات دي دخلت قائمة المراجعة، وهترجعلك بعد يوم، وبعدها كل ٣ أيام لحد ما تثبت.</p>' +
         '<button class="btn primary wide" data-act="exit-lesson">رجوع للمسار</button>' +
-        '<button class="btn soft wide" data-act="go" data-screen="review">راجع كلماتك دلوقتي</button>' +
+        (dueItems().length
+          ? '<button class="btn soft wide" data-act="go" data-screen="review">راجع كلماتك دلوقتي</button>'
+          : (function () { var nx = nextLesson(track()); return nx ? '<button class="btn soft wide" data-act="start-lesson" data-id="' + nx.lesson.id + '">الدرس اللي بعده: ' + esc(nx.lesson.title) + '</button>' : ''; })()) +
       '</section></main></div>';
     window.scrollTo(0, 0);
   }
