@@ -45,22 +45,10 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-  var RE_AR = /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/;
   function bidi(s) {
-    // Arabic line with embedded English: keep every character, and isolate each
-    // Latin run so its punctuation and wrapping stay LTR inside the RTL line.
-    s = String(s == null ? "" : s);
-    var out = [], cur = "", curLat = false, i, ch;
-    function flush() { if (cur) { out.push([cur, curLat]); cur = ""; curLat = false; } }
-    for (i = 0; i < s.length; i++) {
-      ch = s.charAt(i);
-      if (RE_AR.test(ch)) { flush(); out.push([ch, false]); }
-      else { cur += ch; if (/[A-Za-z]/.test(ch)) curLat = true; }
-    }
-    flush();
-    return out.map(function (p) {
-      return p[1] ? '<bdi dir="ltr">' + esc(p[0]) + '</bdi>' : esc(p[0]);
-    }).join("");
+    // Keep the line exactly as authored: CSS (unicode-bidi: plaintext) gives each
+    // bullet its own base direction, so Arabic stays RTL and Latin runs stay LTR.
+    return esc(s);
   }
   function dayKey(d) {
     d = d || new Date();
