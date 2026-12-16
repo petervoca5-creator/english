@@ -459,6 +459,7 @@
     tools.push({ act: "open-deck", label: "بطاقات الكلمات", sub: deckWords().length + " كلمة", icon: "cards" });
     tools.push({ act: "open-dict", label: "الإملاء", sub: dictationPool().length + " جملة", icon: "type" });
     if (writingList().length) tools.push({ act: "open-write", label: "تدريب الكتابة", sub: writingList().length + " مهمة", icon: "type" });
+    if (phraseGroups().length) tools.push({ act: "open-phrases", label: "عبارات جاهزة", sub: phraseGroups().reduce(function (a, g) { return a + g.items.length; }, 0) + " عبارة", icon: "speak" });
 
     var chips = Object.keys(window.TRACKS).map(function (id) {
       var tt = window.TRACKS[id];
@@ -1131,6 +1132,28 @@
     }
     return out;
   }
+  /* ---------------- phrasebook ---------------- */
+  function phraseGroups() {
+    var p = activeProfile();
+    if (!p) return [];
+    return (window.PHRASES && window.PHRASES[p.trackId]) || [];
+  }
+  function screenPhrases() {
+    var groups = phraseGroups();
+    if (!groups.length) { toast("مفيش عبارات للمسار ده."); return; }
+    var total = groups.reduce(function (a, g) { return a + g.items.length; }, 0);
+    var body = groups.map(function (g) {
+      var items = g.items.map(function (it) {
+        return '<div class="phrase"><span dir="ltr">' + esc(it.en) + '</span><small>' + esc(it.ar) + '</small>' +
+          '<button class="dlg-play" data-act="say" data-text="' + esc(it.en) + '" aria-label="اسمع">' + ic('speaker') + '</button></div>';
+      }).join("");
+      return '<section class="level"><div class="lvl-head"><h3>' + esc(g.title) + '</h3><p>' + g.items.length + ' عبارة</p></div>' + items + '</section>';
+    }).join("");
+    app.innerHTML = '<div class="wrap run-wrap">' + runnerHead("عبارات جاهزة", total + " عبارة", "exit-quiz") +
+      '<main class="main">' + body + '</main></div>';
+    window.scrollTo(0, 0);
+  }
+
   /* ---------------- writing practice ---------------- */
   function writingList() {
     var p = activeProfile();
@@ -1659,6 +1682,7 @@
       case "dict": screenDict(); break;
       case "dict-run": renderDict(); break;
       case "write": screenWrite(); break;
+      case "phrases": screenPhrases(); break;
       case "write-task": screenWriteTask(ui.writeId); break;
       default: ui.screen = "home"; screenHome();
     }
@@ -1680,6 +1704,7 @@
     if (act === "open-placement") { ui.screen = "placement"; render(); return; }
     if (act === "open-exam") { ui.screen = "exam"; render(); return; }
     if (act === "start-exam") { startExam(b.getAttribute("data-id")); return; }
+    if (act === "open-phrases") { ui.screen = "phrases"; render(); return; }
     if (act === "open-write") { ui.WD = null; ui.screen = "write"; render(); return; }
     if (act === "open-write-task") { ui.WD = null; ui.writeId = b.getAttribute("data-id"); ui.screen = "write-task"; render(); return; }
     if (act === "write-save") {
