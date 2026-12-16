@@ -1,5 +1,5 @@
 /* Voca English — offline shell */
-var CACHE = "voca-english-v15";
+var CACHE = "voca-english-v16";
 var ASSETS = [
   "./",
   "index.html",

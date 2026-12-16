@@ -235,6 +235,7 @@
 
   /* ---------------- inline icons ---------------- */
   var ICONS = {
+    cards: '<rect x="3" y="6" width="13" height="15" rx="2.5"/><path d="M8 3h9a2 2 0 0 1 2 2v11"/>',
     book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
     repeat: '<polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>',
     chart: '<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>',
@@ -454,6 +455,7 @@
     if (gt) tools.push({ act: "open-grammar", label: "قواعد اللغة", sub: gt + " موضوع", icon: "book" });
     if (t.id !== "kids") tools.push({ act: "open-placement", label: "اختبار تحديد المستوى", sub: "٢٤ سؤال", icon: "chart" });
     tools.push({ act: "open-exam", label: "امتحان المستوى", sub: (t.levels || []).length + " مستوى", icon: "chart" });
+    tools.push({ act: "open-deck", label: "بطاقات الكلمات", sub: deckWords().length + " كلمة", icon: "cards" });
 
     var chips = Object.keys(window.TRACKS).map(function (id) {
       var tt = window.TRACKS[id];
@@ -1126,6 +1128,90 @@
     }
     return out;
   }
+  /* ---------------- flashcards deck ---------------- */
+  function deckWords(levelId) {
+    var t = track(), out = [], seen = {};
+    (t.levels || []).forEach(function (lv) {
+      if (levelId && lv.id !== levelId) return;
+      (lv.lessons || []).forEach(function (ls) {
+        (ls.words || []).forEach(function (w) {
+          if (!w.w || !w.ar || seen[w.w]) return;
+          seen[w.w] = 1;
+          out.push({ w: w.w, ar: w.ar, ex: w.ex || "", exAr: w.exAr || "", lv: lv.id });
+        });
+      });
+    });
+    return out;
+  }
+  function screenDeck() {
+    var t = track();
+    if (!t) { ui.screen = "home"; render(); return; }
+    var rows = '<button class="lesson" data-act="start-deck" data-id=""><span class="mark">' + ic('cards') + '</span>' +
+      '<span class="ltxt"><b>كل كلمات المسار</b><small>' + deckWords().length + ' كلمة</small></span></button>' +
+      (t.levels || []).map(function (lv) {
+        return '<button class="lesson" data-act="start-deck" data-id="' + lv.id + '"><span class="mark">' + ic('cards') + '</span>' +
+          '<span class="ltxt"><b>' + esc(lv.title) + '</b><small>' + deckWords(lv.id).length + ' كلمة</small></span></button>';
+      }).join("");
+    app.innerHTML = '<div class="wrap run-wrap">' + runnerHead("بطاقات الكلمات", esc(t.short || t.name), "exit-quiz") +
+      '<main class="main"><section class="level"><div class="lvl-head"><h3>اختار الديك</h3>' +
+      '<p>بطاقة قدامك: اقلبها تشوف المعنى، أو اختبر نفسك وتكتب الكلمة.</p></div>' + rows + '</section></main></div>';
+    window.scrollTo(0, 0);
+  }
+  function startDeck(levelId) {
+    var words = deckWords(levelId);
+    if (!words.length) { toast("مفيش كلمات في الجزء ده."); return; }
+    ui.D = { words: shuffle(words), idx: 0, shown: false, typed: false, val: "", ok: null, known: 0, again: 0 };
+    ui.screen = "deck-run";
+    render();
+  }
+  function renderDeck() {
+    var D = ui.D;
+    if (!D) { ui.screen = "home"; render(); return; }
+    if (D.idx >= D.words.length) {
+      app.innerHTML = '<div class="wrap run-wrap">' + runnerHead("خلصت البطاقات", "", "exit-quiz") +
+        '<main class="main"><section class="card done-card"><div class="big-score">' + D.known + '</div>' +
+        '<p class="done-msg">كلمة عرفتها من ' + D.words.length + '</p>' +
+        '<p class="small muted">اللي مش عارفها، افتح الدرس بتاعها أو استنى تيجي في المراجعة.</p>' +
+        '<button class="btn primary wide" data-act="open-deck">ديك تاني</button></section></main></div>';
+      window.scrollTo(0, 0); return;
+    }
+    var it = D.words[D.idx];
+    var head = '<div class="deck-top"><span>' + (D.idx + 1) + ' من ' + D.words.length + '</span><span>عرفت ' + D.known + '</span></div>';
+    var card;
+    if (!D.typed) {
+      card = '<div class="deck-card"><div class="big-word" dir="ltr">' + esc(it.w) + '</div>' +
+        '<button class="dlg-play" data-act="say" data-text="' + esc(it.w) + '" aria-label="اسمع">' + ic('speaker') + '</button>' +
+        (D.shown ? '<div class="deck-back"><div class="meaning big">' + esc(it.ar) + '</div>' +
+          (it.ex ? '<div class="ex-line" dir="ltr">' + esc(it.ex) + '</div>' : '') +
+          (it.exAr ? '<div class="ex-ar">' + esc(it.exAr) + '</div>' : '') + '</div>' : '') +
+        '</div>' +
+        (D.shown
+          ? '<button class="btn primary wide" data-act="deck-known">أعرفها</button>' +
+            '<button class="btn ghost wide" data-act="deck-again">لسه محتاجها</button>'
+          : '<button class="btn primary wide" data-act="deck-flip">اقلب البطاقة</button>' +
+            '<button class="btn ghost wide" data-act="deck-type">اختبر نفسك بالكتابة</button>');
+    } else {
+      card = '<div class="deck-card"><div class="meaning big">' + esc(it.ar) + '</div>' +
+        '<p class="small muted">اكتب الكلمة بالإنجليزي</p>' +
+        '<input id="deck-in" class="deck-in" dir="ltr" autocapitalize="off" autocorrect="off" spellcheck="false" value="' + esc(D.val) + '" placeholder="type the word">' +
+        (D.ok === null ? '<button class="btn primary wide" data-act="deck-check">تحقق</button>'
+          : '<div class="feedback ' + (D.ok ? "ok" : "no") + '">' + (D.ok ? "صح" : "الصح: " + esc(it.w)) + '</div>' +
+            '<button class="btn primary wide" data-act="deck-next">' + (D.ok ? "اللي بعده" : "شوفها وكمّل") + '</button>') +
+        '<button class="btn ghost wide" data-act="deck-flip">رجوع للبطاقة</button>';
+    }
+    app.innerHTML = '<div class="wrap run-wrap">' + runnerHead("بطاقات الكلمات", "", "exit-quiz") +
+      '<main class="main">' + head + card + '</main></div>';
+    window.scrollTo(0, 0);
+    var inp = $("#deck-in");
+    if (inp) { inp.focus(); }
+  }
+  function deckStep(known) {
+    var D = ui.D, it = D.words[D.idx];
+    if (known) D.known++; else D.again++;
+    D.idx++; D.shown = false; D.typed = false; D.val = ""; D.ok = null;
+    render();
+  }
+
   /* ---------------- exam-style level tests ---------------- */
   function exams() { var g = prog(); if (!g.exams) g.exams = {}; return g.exams; }
   function mix(a, n) {
@@ -1425,6 +1511,8 @@
       case "topic": screenTopic(ui.topicId); break;
       case "placement": screenPlacementIntro(); break;
       case "exam": screenExam(); break;
+      case "deck": screenDeck(); break;
+      case "deck-run": renderDeck(); break;
       default: ui.screen = "home"; screenHome();
     }
   }
@@ -1445,6 +1533,19 @@
     if (act === "open-placement") { ui.screen = "placement"; render(); return; }
     if (act === "open-exam") { ui.screen = "exam"; render(); return; }
     if (act === "start-exam") { startExam(b.getAttribute("data-id")); return; }
+    if (act === "open-deck") { ui.screen = "deck"; render(); return; }
+    if (act === "start-deck") { startDeck(b.getAttribute("data-id")); return; }
+    if (act === "deck-flip") { ui.D.shown = true; ui.D.typed = false; render(); return; }
+    if (act === "deck-type") { ui.D.typed = true; ui.D.shown = false; render(); return; }
+    if (act === "deck-known") { deckStep(true); return; }
+    if (act === "deck-again") { deckStep(false); return; }
+    if (act === "deck-check") {
+      var el = $("#deck-in");
+      ui.D.val = el ? el.value : "";
+      ui.D.ok = ui.D.val.trim().toLowerCase() === ui.D.words[ui.D.idx].w.trim().toLowerCase();
+      render(); return;
+    }
+    if (act === "deck-next") { deckStep(ui.D.ok === true); return; }
     if (act === "start-placement") { startPlacement(); return; }
     if (act === "open-topic") { ui.topicId = b.getAttribute("data-id"); ui.screen = "topic"; render(); return; }
     if (act === "start-drills") { startDrills(b.getAttribute("data-id")); return; }
