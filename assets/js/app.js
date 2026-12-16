@@ -46,13 +46,9 @@
     });
   }
   function bidi(s) {
-    var rx = /[A-Za-z][A-Za-z0-9 \/.,'()?!:;+-]*/g;
-    var en = String(s).match(rx) || [];
-    var ar = String(s).replace(rx, " ").replace(/\s+/g, " ").trim();
-    if (((ar.match(/[؀-ۿ]/g)) || []).length < 3) ar = "";
-    var out = ar ? '<span class="bidi-ar">' + esc(ar) + '</span>' : "";
-    if (en.length) out += '<span class="bidi-en" dir="ltr">' + esc(en.join(" · ")) + '</span>';
-    return out;
+    // keep the line exactly as authored; CSS (unicode-bidi: plaintext) gives each
+    // bullet its own direction so Arabic stays RTL and Latin runs stay LTR.
+    return esc(s);
   }
   function dayKey(d) {
     d = d || new Date();

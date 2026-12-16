@@ -339,3 +339,5 @@ input:focus,select:focus{outline:2px solid #c7dbff;border-color:#93b4f8}
 .bidi-ar{display:block}
 .bidi-en{display:block;direction:ltr;text-align:left;font-weight:600;color:#1e40af;font-size:13px;margin-top:2px}
 .guide-list li{margin-bottom:10px}
+.guide-list li{unicode-bidi:plaintext;text-align:start}
+.why{unicode-bidi:plaintext}
